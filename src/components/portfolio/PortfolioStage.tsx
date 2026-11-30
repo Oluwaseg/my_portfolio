@@ -1,0 +1,106 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { AboutSection } from "./AboutSection";
+import { ContactSection } from "./ContactSection";
+import { HeroSection } from "./HeroSection";
+import { WorkSection } from "./WorkSection";
+
+export function PortfolioStage() {
+  const stageRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const panels = stage.querySelectorAll<HTMLElement>("[data-section]");
+    const navLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav]");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) {
+            continue;
+          }
+
+          entry.target.dataset.revealed = "true";
+          const currentSection = entry.target.dataset.section;
+          if (!currentSection) continue;
+
+          for (const link of navLinks) {
+            if (link.dataset.nav === currentSection) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          }
+        }
+      },
+      {
+        root: stage,
+        threshold: 0.56,
+      },
+    );
+
+    const stageBounds = stage.getBoundingClientRect();
+    panels.forEach((panel) => {
+      const panelBounds = panel.getBoundingClientRect();
+      const initiallyVisible =
+        panelBounds.top < stageBounds.bottom &&
+        panelBounds.bottom > stageBounds.top;
+
+      panel.dataset.revealed = initiallyVisible ? "true" : "false";
+      observer.observe(panel);
+    });
+
+    const internalLinks =
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]');
+    const handleInternalNavigation = (event: MouseEvent) => {
+      const link = event.currentTarget;
+      if (!(link instanceof HTMLAnchorElement)) return;
+
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target || !stage.contains(target)) return;
+
+      event.preventDefault();
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+        .matches
+        ? "instant"
+        : "smooth";
+
+      target.scrollIntoView({ behavior, block: "start" });
+      window.history.replaceState(null, "", link.hash);
+    };
+
+    internalLinks.forEach((link) => {
+      link.addEventListener("click", handleInternalNavigation);
+    });
+
+    return () => {
+      observer.disconnect();
+      panels.forEach((panel) => {
+        delete panel.dataset.revealed;
+      });
+      navLinks.forEach((link) => {
+        link.removeAttribute("aria-current");
+      });
+      internalLinks.forEach((link) => {
+        link.removeEventListener("click", handleInternalNavigation);
+      });
+    };
+  }, []);
+
+  return (
+    <main
+      ref={stageRef}
+      id="portfolio-stage"
+      aria-label="Portfolio sections"
+      className="min-h-0 snap-y snap-mandatory scroll-smooth overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto"
+    >
+      <HeroSection />
+      <WorkSection />
+      <AboutSection />
+      <ContactSection />
+    </main>
+  );
+}

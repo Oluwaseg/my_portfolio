@@ -56,7 +56,7 @@
   --frame: #e8e2d8;
   --foreground: #252522;
   --muted-text: #88847b;
-  --muted-foreground: #68645b;
+  --muted-foreground: var(--muted-text);
   --border: #d9d3c9;
   --clay: #c9795b;
   --olive: #72774e;
@@ -95,12 +95,12 @@
     @apply border-border outline-ring/50;
   }
 
-  html {
-    @apply h-full font-sans;
+  ::selection {
+    @apply bg-clay text-foreground;
   }
 
-  body {
-    @apply min-h-full bg-background text-foreground;
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-olive;
   }
 
   h1,
@@ -109,6 +109,6 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
+    @apply font-heading;
   }
 }
