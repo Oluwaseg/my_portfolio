@@ -14,9 +14,9 @@ const dmSerifDisplay = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Avery Morgan — Independent Designer (Portfolio Demo)",
+  title: "Samuel Oluwasegun — Portfolio",
   description:
-    "A framed portfolio concept with sample projects and placeholder contact details.",
+    "A portfolio for Samuel Oluwasegun with sample projects and placeholder contact details.",
 };
 
 export const viewport: Viewport = {

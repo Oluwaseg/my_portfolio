@@ -16,14 +16,14 @@ export function PortfolioHeader() {
     <header className="relative z-10 grid h-[78px] grid-cols-[1fr_1fr_1fr] items-center border-b border-border bg-background px-[clamp(22px,4.2vw,68px)] max-[900px]:grid-cols-[1fr_auto] max-[620px]:h-[62px] max-[620px]:px-[17px]">
       <a
         href="#home"
-        aria-label="Avery Morgan, home"
+        aria-label="Samuel Oluwasegun, home"
         className="flex w-fit items-center gap-3 max-[620px]:gap-2"
       >
         <span className="font-heading text-[32px] italic leading-none tracking-[-0.08em] max-[620px]:text-[28px]">
           a<span className="text-clay">.</span>
         </span>
         <span className="text-[9px] font-bold tracking-[0.17em] max-[620px]:text-[8px]">
-          AVERY MORGAN
+          SAMUEL OLUWASEGUN
         </span>
         <span className="sr-only">, home</span>
       </a>

@@ -69,7 +69,6 @@ export function PortfolioStage() {
         : "smooth";
 
       target.scrollIntoView({ behavior, block: "start" });
-      window.history.replaceState(null, "", link.hash);
     };
 
     internalLinks.forEach((link) => {

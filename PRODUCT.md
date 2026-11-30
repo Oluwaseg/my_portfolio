@@ -21,7 +21,7 @@ No differentiating claim has been provided yet.
 ## Capabilities and Constraints
 
 - One Next.js App Router page with in-page navigation between home, work, about, and contact sections.
-- The supplied Avery Morgan profile and Onda/Fieldnotes projects are demo content, not verified personal or client facts.
+- Samuel Oluwasegun's name is user-confirmed. The supplied Avery Morgan profile details and Onda/Fieldnotes projects are demo content, not verified personal or client facts.
 - Identity, biography, project details, social links, and contact information must remain clearly marked as demo placeholders until confirmed by the user.
 - Do not invent clients, outcomes, credentials, testimonials, or other portfolio claims.
 
@@ -33,7 +33,7 @@ No differentiating claim has been provided yet.
 
 ## Evidence on Hand
 
-The user supplied demo copy and markup for an Avery Morgan portfolio, including synthetic Onda and Fieldnotes visuals and `hello@example.com`. These are reference placeholders only and must be replaced or confirmed before launch.
+The user supplied demo copy and markup for an Avery Morgan portfolio, including synthetic Onda and Fieldnotes visuals and `hello@example.com`. Samuel Oluwasegun's name is confirmed; the remaining profile details and project/contact content are reference placeholders and must be replaced or confirmed before launch.
 
 ## Product Principles
 

@@ -5,7 +5,7 @@ export function PortfolioFooter() {
   return (
     <footer className="grid grid-cols-[1fr_auto_1fr] items-center border-t border-border bg-background px-[clamp(22px,4.2vw,68px)] text-[7px] tracking-[0.1em] text-[#898379] max-[620px]:grid-cols-[1fr_auto] max-[620px]:px-[14px] max-[620px]:text-[6px]">
       <span>
-        © 2025 AVERY MORGAN
+        © 2025 SAMUEL OLUWASEGUN
         <span className="px-[5px] text-clay">·</span>
         PORTFOLIO CONCEPT
       </span>

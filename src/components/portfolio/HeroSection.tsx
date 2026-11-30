@@ -20,7 +20,7 @@ export function HeroSection() {
           for <em className="font-normal text-clay">good ideas.</em>
         </h1>
         <p className="m-0 mb-[30px] max-w-[410px] text-[clamp(12px,1vw,14px)] leading-[1.9] text-[#706c64] max-[620px]:mb-[19px] max-[620px]:max-w-[360px] max-[620px]:text-[12px] max-[620px]:leading-[1.75]">
-          I’m Avery — an independent designer partnering with thoughtful people
+          I’m Samuel — an independent designer partnering with thoughtful people
           to build identities, digital experiences, and things that feel a
           little more human.
         </p>
