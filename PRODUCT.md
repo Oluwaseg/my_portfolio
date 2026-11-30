@@ -28,7 +28,7 @@ No differentiating claim has been provided yet.
 ## Brand Commitments
 
 - Light-only warm editorial/gallery theme; no dark theme.
-- Page background `#F5F1EA`, outer frame `#E8E2D8`, main text `#252522`, muted text `#88847B`, borders `#D9D3C9`, clay accent `#C9795B`, and olive accent `#72774E`.
+- Page background `#F6F7F4`, outer frame `#E8EBE4`, main text `#202720`, muted text `#737C71`, borders `#D7DDD3`, pine accent `#3F624A`, and soft citron highlight `#D4E6A2`.
 - DM Serif Display for headings and display text; Manrope for body, navigation, and UI.
 
 ## Evidence on Hand

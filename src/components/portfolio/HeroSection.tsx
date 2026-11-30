@@ -17,52 +17,52 @@ export function HeroSection() {
         >
           Making room
           <br />
-          for <em className="font-normal text-clay">good ideas.</em>
+          for <em className="font-normal text-pine">good ideas.</em>
         </h1>
-        <p className="m-0 mb-[30px] max-w-[410px] text-[clamp(12px,1vw,14px)] leading-[1.9] text-[#706c64] max-[620px]:mb-[19px] max-[620px]:max-w-[360px] max-[620px]:text-[12px] max-[620px]:leading-[1.75]">
+        <p className="m-0 mb-[30px] max-w-[410px] text-[clamp(12px,1vw,14px)] leading-[1.9] text-muted-text max-[620px]:mb-[19px] max-[620px]:max-w-[360px] max-[620px]:text-[12px] max-[620px]:leading-[1.75]">
           I’m Samuel — an independent designer partnering with thoughtful people
           to build identities, digital experiences, and things that feel a
           little more human.
         </p>
         <a
           href="#work"
-          className="inline-flex items-center gap-[18px] border-b border-[#b8aa9c] pb-2 text-[10px] font-bold transition-[gap,color] duration-200 hover:gap-6 hover:text-clay focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive"
+          className="inline-flex items-center gap-[18px] border-b border-border pb-2 text-[10px] font-bold transition-[gap,color] duration-200 hover:gap-6 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
         >
           A little of what I do
-          <ArrowDown aria-hidden="true" size={14} className="text-clay" />
+          <ArrowDown aria-hidden="true" size={14} className="text-pine" />
         </a>
       </div>
 
       <div
         role="img"
         aria-label="Abstract paper-cut shapes in warm colors"
-        className="relative mx-auto h-[min(52vh,460px)] min-h-[280px] max-h-[460px] w-full max-w-[31rem] overflow-hidden bg-[#e8ddd0] max-[620px]:h-[30vh] max-[620px]:min-h-[180px] max-[620px]:max-h-[250px] [@media(max-height:700px)_and_(min-width:621px)]:h-[46vh] [@media(max-height:700px)_and_(min-width:621px)]:min-h-[220px]"
+        className="relative mx-auto h-[min(52vh,460px)] min-h-[280px] max-h-[460px] w-full max-w-[31rem] overflow-hidden bg-frame max-[620px]:h-[30vh] max-[620px]:min-h-[180px] max-[620px]:max-h-[250px] [@media(max-height:700px)_and_(min-width:621px)]:h-[46vh] [@media(max-height:700px)_and_(min-width:621px)]:min-h-[220px]"
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.13),transparent_60%)]"
+          className="absolute inset-0 bg-[linear-gradient(135deg,rgba(246,247,244,0.13),transparent_60%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute left-[12%] top-[7%] aspect-square w-[74%] rounded-full border border-[rgba(101,89,75,0.28)]"
+          className="absolute left-[12%] top-[7%] aspect-square w-[74%] rounded-full border border-[rgba(32,39,32,0.28)]"
         />
         <div
           aria-hidden="true"
-          className="absolute left-[2%] top-[-2%] aspect-square w-[93%] rounded-full border border-[rgba(101,89,75,0.16)]"
+          className="absolute left-[2%] top-[-2%] aspect-square w-[93%] rounded-full border border-[rgba(32,39,32,0.16)]"
         />
         <div
           aria-hidden="true"
-          className="absolute right-[12%] top-[14%] aspect-square w-[37%] rounded-full bg-[#c9795b] shadow-[0_12px_35px_#a6635033]"
+          className="absolute right-[12%] top-[14%] aspect-square w-[37%] rounded-full bg-pine shadow-[0_12px_35px_#3f624a33]"
         />
         <div
           aria-hidden="true"
-          className="absolute bottom-[21%] left-[44%] h-[40%] w-[36%] rotate-[22deg] [clip-path:polygon(0_14%,100%_0,83%_100%,16%_82%)] bg-[#ddaa8d] mix-blend-multiply"
+          className="absolute bottom-[21%] left-[44%] h-[40%] w-[36%] rotate-[22deg] [clip-path:polygon(0_14%,100%_0,83%_100%,16%_82%)] bg-citron mix-blend-multiply"
         />
         <div
           aria-hidden="true"
-          className="absolute bottom-[10%] left-[56%] h-[30%] w-[18%] rotate-[13deg] [clip-path:polygon(50%_0,100%_100%,0_84%)] bg-[#b86b51] opacity-90"
+          className="absolute bottom-[10%] left-[56%] h-[30%] w-[18%] rotate-[13deg] [clip-path:polygon(50%_0,100%_100%,0_84%)] bg-pine opacity-90"
         />
-        <div className="absolute bottom-[11%] right-[9%] z-[1] flex h-[48%] w-[32%] flex-col justify-between bg-[#f5f1eae8] p-[17px_15px] shadow-[0_12px_38px_#634f3c1a] max-[620px]:w-[31%] max-[620px]:p-[11px]">
+        <div className="absolute bottom-[11%] right-[9%] z-[1] flex h-[48%] w-[32%] flex-col justify-between bg-background/90 p-[17px_15px] shadow-[0_12px_38px_#2027201a] max-[620px]:w-[31%] max-[620px]:p-[11px]">
           <span className="font-heading text-[clamp(12px,1.5vw,20px)] leading-[1.14] tracking-[0.035em] max-[620px]:text-[12px]">
             FORM
             <br />
@@ -70,20 +70,20 @@ export function HeroSection() {
             <br />
             FEELING.
           </span>
-          <span className="font-sans text-[6px] tracking-[0.15em] text-[#8c8174]">
+          <span className="font-sans text-[6px] tracking-[0.15em] text-muted-text">
             STUDY Nº 01
           </span>
         </div>
-        <div className="absolute inset-x-[15px] bottom-[13px] z-[2] flex justify-between text-[6px] tracking-[0.13em] text-[#73695c]">
+        <div className="absolute inset-x-[15px] bottom-[13px] z-[2] flex justify-between text-[6px] tracking-[0.13em] text-muted-text">
           <span>FIG. 01</span>
           <span>A PRACTICE IN PROGRESS</span>
         </div>
       </div>
 
       <SectionIndex number="01" />
-      <p className="absolute bottom-[clamp(31px,5.2vh,58px)] right-[clamp(28px,8.4vw,138px)] hidden items-center gap-2 text-[7px] tracking-[0.14em] text-[#91897e] min-[621px]:flex max-[900px]:right-[6vw] max-[620px]:right-6 max-[620px]:bottom-[27px] max-[620px]:text-[6px]">
+      <p className="absolute bottom-[clamp(31px,5.2vh,58px)] right-[clamp(28px,8.4vw,138px)] hidden items-center gap-2 text-[7px] tracking-[0.14em] text-muted-text min-[621px]:flex max-[900px]:right-[6vw] max-[620px]:right-6 max-[620px]:bottom-[27px] max-[620px]:text-[6px]">
         SCROLL TO EXPLORE
-        <ArrowDown aria-hidden="true" size={12} className="text-clay" />
+        <ArrowDown aria-hidden="true" size={12} className="text-pine" />
       </p>
     </section>
   );

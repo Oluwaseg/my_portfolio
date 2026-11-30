@@ -8,7 +8,7 @@ export default function HomePage() {
     <>
       <a
         href="#home"
-        className="fixed left-2 top-2 z-20 -translate-y-[150%] bg-foreground px-4 py-3 text-white transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-4 focus:outline-olive"
+        className="fixed left-2 top-2 z-20 -translate-y-[150%] bg-foreground px-4 py-3 text-background transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-4 focus:outline-pine"
       >
         Skip to portfolio content
       </a>

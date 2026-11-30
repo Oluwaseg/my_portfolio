@@ -6,8 +6,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-frame: var(--frame);
-  --color-clay: var(--clay);
-  --color-olive: var(--olive);
+  --color-pine: var(--pine);
+  --color-citron: var(--citron);
   --color-muted-text: var(--muted-text);
   --font-sans: var(--font-manrope);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -52,42 +52,42 @@
 
 :root {
   color-scheme: light;
-  --background: #f5f1ea;
-  --frame: #e8e2d8;
-  --foreground: #252522;
-  --muted-text: #88847b;
+  --background: #f6f7f4;
+  --frame: #e8ebe4;
+  --foreground: #202720;
+  --muted-text: #737c71;
   --muted-foreground: var(--muted-text);
-  --border: #d9d3c9;
-  --clay: #c9795b;
-  --olive: #72774e;
+  --border: #d7ddd3;
+  --pine: #3f624a;
+  --citron: #d4e6a2;
   --card: var(--background);
   --card-foreground: var(--foreground);
   --popover: var(--background);
   --popover-foreground: var(--foreground);
-  --primary: var(--olive);
-  --primary-foreground: #fff;
+  --primary: var(--pine);
+  --primary-foreground: var(--background);
   --secondary: var(--frame);
   --secondary-foreground: var(--foreground);
   --muted: var(--frame);
-  --accent: var(--clay);
+  --accent: var(--citron);
   --accent-foreground: var(--foreground);
-  --destructive: #a54b3f;
+  --destructive: var(--pine);
   --input: var(--border);
-  --ring: var(--olive);
-  --chart-1: var(--olive);
-  --chart-2: var(--clay);
-  --chart-3: #88847b;
-  --chart-4: #a89c83;
-  --chart-5: #4f5941;
+  --ring: var(--pine);
+  --chart-1: var(--pine);
+  --chart-2: var(--citron);
+  --chart-3: var(--muted-text);
+  --chart-4: var(--border);
+  --chart-5: var(--foreground);
   --radius: 0.625rem;
   --sidebar: var(--frame);
   --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--olive);
-  --sidebar-primary-foreground: #fff;
+  --sidebar-primary: var(--pine);
+  --sidebar-primary-foreground: var(--background);
   --sidebar-accent: var(--background);
   --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--olive);
+  --sidebar-ring: var(--pine);
 }
 
 @layer base {
@@ -96,11 +96,11 @@
   }
 
   ::selection {
-    @apply bg-clay text-foreground;
+    @apply bg-citron text-foreground;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-olive;
+    @apply outline-2 outline-offset-4 outline-pine;
   }
 
   h1,
