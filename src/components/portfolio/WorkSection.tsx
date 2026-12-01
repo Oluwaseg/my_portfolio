@@ -20,13 +20,13 @@ export function WorkSection() {
           >
             Selected <em className="font-normal text-pine">work.</em>
           </h2>
-          <p className="mb-1 ml-[20px] mr-[1vw] max-w-[240px] text-[10px] leading-[1.7] text-muted-text max-[900px]:max-w-[190px] max-[620px]:hidden">
-            <span className="mb-2 block text-[8px] tracking-[0.1em] text-muted-text">
+          <p className="mb-1 ml-[20px] mr-[1vw] max-w-[240px] text-[13px] font-medium leading-[1.65] text-foreground/80 max-[900px]:max-w-[190px] max-[620px]:hidden">
+            <span className="mb-2 block text-[10px] font-semibold tracking-[0.08em] text-foreground/75">
               A FEW RECENT THINGS
             </span>
             A small collection of collaborations, experiments, and ideas made
             real.
-            <span className="mt-[10px] block text-[8px] tracking-[0.1em] text-muted-text">
+            <span className="mt-[10px] block text-[10px] font-semibold tracking-[0.08em] text-foreground/75">
               2022 — 2025
             </span>
           </p>
@@ -38,7 +38,7 @@ export function WorkSection() {
           ))}
         </div>
 
-        <p className="absolute bottom-[clamp(28px,4.8vh,48px)] right-[clamp(28px,8.4vw,138px)] m-0 flex items-center text-[7px] tracking-[0.1em] text-muted-text max-[900px]:right-[6vw] max-[620px]:bottom-6 max-[620px]:left-6 max-[620px]:right-6 max-[620px]:text-[6px]">
+        <p className="absolute bottom-[clamp(28px,4.8vh,48px)] right-[clamp(28px,8.4vw,138px)] m-0 flex items-center text-[9px] font-semibold tracking-[0.06em] text-foreground/75 max-[900px]:right-[6vw] max-[620px]:bottom-6 max-[620px]:left-6 max-[620px]:right-6 max-[620px]:text-[8px]">
           <Sparkles aria-hidden="true" size={12} className="text-pine" />
           <span className="ml-[6px]">
             SAMPLE PROJECTS — DETAILS AND LINKS TO BE REPLACED

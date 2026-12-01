@@ -22,24 +22,24 @@ export function PortfolioHeader() {
         <span className="font-heading text-[32px] italic leading-none tracking-[-0.08em] max-[620px]:text-[28px]">
           a<span className="text-pine">.</span>
         </span>
-        <span className="text-[9px] font-bold tracking-[0.17em] max-[620px]:text-[8px]">
+        <span className="text-[12px] font-bold tracking-[0.14em] max-[620px]:text-[10px]">
           SAMUEL OLUWASEGUN
         </span>
         <span className="sr-only">, home</span>
       </a>
 
-      <p className="flex items-center justify-self-center whitespace-nowrap text-[8px] tracking-[0.12em] text-muted-text max-[900px]:hidden">
+      <p className="flex items-center justify-self-center whitespace-nowrap text-[10px] font-semibold tracking-[0.1em] text-foreground/70 max-[900px]:hidden">
         <span
           aria-hidden="true"
           className="mr-[7px] size-[6px] rounded-full bg-citron"
         />
         INDEPENDENT DESIGNER
-        <span className="px-[7px] text-muted-text">/</span>
+        <span className="px-[7px] text-foreground/70">/</span>
         BROOKLYN, NY
       </p>
 
       <nav aria-label="Main navigation" className="justify-self-end">
-        <ul className="flex items-center gap-[clamp(16px,2.6vw,40px)] text-[10px] font-semibold max-[620px]:gap-[13px] max-[620px]:text-[9px]">
+        <ul className="flex items-center gap-[clamp(16px,2.6vw,40px)] text-[12px] font-semibold max-[620px]:gap-[13px] max-[620px]:text-[11px]">
           {links.map((link) => (
             <li key={link.href}>
               <a
@@ -58,7 +58,7 @@ export function PortfolioHeader() {
               >
                 {link.label}
                 {link.count && (
-                  <span className="ml-[3px] text-[8px] text-muted-text max-[620px]:hidden">
+                  <span className="ml-[3px] text-[10px] font-semibold text-foreground/70 max-[620px]:hidden">
                     {link.count}
                   </span>
                 )}

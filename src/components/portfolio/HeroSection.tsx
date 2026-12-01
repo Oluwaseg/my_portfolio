@@ -19,7 +19,7 @@ export function HeroSection() {
           <br />
           for <em className="font-normal text-pine">good ideas.</em>
         </h1>
-        <p className="m-0 mb-[30px] max-w-[410px] text-[clamp(12px,1vw,14px)] leading-[1.9] text-muted-text max-[620px]:mb-[19px] max-[620px]:max-w-[360px] max-[620px]:text-[12px] max-[620px]:leading-[1.75]">
+        <p className="m-0 mb-[30px] max-w-[410px] text-[clamp(13px,1.1vw,15px)] font-medium leading-[1.8] text-foreground/80 max-[620px]:mb-[19px] max-[620px]:max-w-[360px] max-[620px]:text-[13px] max-[620px]:leading-[1.7]">
           I’m Samuel — an independent designer partnering with thoughtful people
           to build identities, digital experiences, and things that feel a
           little more human.
@@ -70,18 +70,18 @@ export function HeroSection() {
             <br />
             FEELING.
           </span>
-          <span className="font-sans text-[6px] tracking-[0.15em] text-muted-text">
+          <span className="font-sans text-[8px] font-semibold tracking-[0.1em] text-foreground/75">
             STUDY Nº 01
           </span>
         </div>
-        <div className="absolute inset-x-[15px] bottom-[13px] z-[2] flex justify-between text-[6px] tracking-[0.13em] text-muted-text">
+        <div className="absolute inset-x-[15px] bottom-[13px] z-[2] flex justify-between text-[8px] font-semibold tracking-[0.08em] text-foreground/75">
           <span>FIG. 01</span>
           <span>A PRACTICE IN PROGRESS</span>
         </div>
       </div>
 
       <SectionIndex number="01" />
-      <p className="absolute bottom-[clamp(31px,5.2vh,58px)] right-[clamp(28px,8.4vw,138px)] hidden items-center gap-2 text-[7px] tracking-[0.14em] text-muted-text min-[621px]:flex max-[900px]:right-[6vw] max-[620px]:right-6 max-[620px]:bottom-[27px] max-[620px]:text-[6px]">
+      <p className="absolute bottom-[clamp(31px,5.2vh,58px)] right-[clamp(28px,8.4vw,138px)] hidden items-center gap-2 text-[9px] font-semibold tracking-[0.1em] text-foreground/75 min-[621px]:flex max-[900px]:right-[6vw] max-[620px]:right-6 max-[620px]:bottom-[27px] max-[620px]:text-[8px]">
         SCROLL TO EXPLORE
         <ArrowDown aria-hidden="true" size={12} className="text-pine" />
       </p>
