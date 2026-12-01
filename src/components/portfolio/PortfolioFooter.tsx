@@ -1,13 +1,13 @@
 import { ArrowUp } from "lucide-react";
-import { LocalTime } from "./LocalTime";
+import { CurrentYear, LocalTime } from "./LocalTime";
 
 export function PortfolioFooter() {
   return (
-    <footer className="grid grid-cols-[1fr_auto_1fr] items-center border-t border-border bg-background px-[clamp(22px,4.2vw,68px)] text-[10px] font-semibold tracking-[0.08em] text-foreground/75 max-[620px]:grid-cols-[1fr_auto] max-[620px]:px-[14px] max-[620px]:text-[8px]">
+    <footer className="grid grid-cols-[1fr_auto_1fr] items-center border-t border-border bg-background px-[clamp(22px,4.2vw,68px)] text-[11px] font-semibold tracking-[0.06em] text-foreground/80 max-[620px]:grid-cols-[1fr_auto] max-[620px]:px-[14px] max-[620px]:text-[9px]">
       <span>
-        © 2025 SAMUEL OLUWASEGUN
-        <span className="px-[5px] text-pine">·</span>
-        PORTFOLIO CONCEPT
+        © <CurrentYear /> SAMUEL OLUWASEGUN
+        <span className="px-[5px] text-pine max-[620px]:hidden">·</span>
+        <span className="max-[620px]:hidden">PORTFOLIO CONCEPT</span>
       </span>
       <a
         href="#home"

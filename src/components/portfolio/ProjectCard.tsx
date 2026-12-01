@@ -12,7 +12,7 @@ function OndaArtwork() {
         aria-hidden="true"
         className="absolute left-[54%] top-[12%] aspect-square w-[29%] rounded-full bg-citron"
       />
-      <span className="absolute left-[15px] top-[14px] z-10 text-[8px] font-semibold tracking-[0.1em] text-pine">
+      <span className="absolute left-[15px] top-[14px] z-10 text-[9px] font-semibold tracking-[0.08em] text-pine">
         IDENTITY / 2025
       </span>
       <span className="absolute left-[13%] top-[32%] z-10 font-heading text-[clamp(38px,6vw,78px)] leading-none tracking-[-0.07em] text-pine">
@@ -50,7 +50,7 @@ function FieldnotesArtwork() {
         className="absolute bottom-[-38%] right-[-14%] aspect-square w-[75%] rounded-full border border-pine/30"
       />
       <div className="relative z-[1] flex h-[79%] w-[43%] rotate-[4deg] flex-col justify-between bg-background p-[clamp(12px,2vw,24px)] shadow-[0_13px_28px_#20272026]">
-        <span className="text-[8px] font-semibold tracking-[0.08em] text-foreground/75">
+        <span className="text-[9px] font-semibold tracking-[0.06em] text-foreground/80">
           VOL. 08 — SPRING
         </span>
         <span className="font-heading text-[clamp(18px,2.8vw,34px)] leading-[0.96] text-pine">
@@ -58,7 +58,7 @@ function FieldnotesArtwork() {
           <br />
           OF NOTICING
         </span>
-        <span className="font-heading text-[11px] font-medium italic text-foreground/80">
+        <span className="font-heading text-[12px] font-medium italic text-foreground/85">
           Take the long way.
         </span>
       </div>
@@ -78,9 +78,9 @@ export function ProjectCard({ project }: { project: Project }) {
       className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
     >
       {project.artwork === "onda" ? <OndaArtwork /> : <FieldnotesArtwork />}
-      <div className="flex items-center justify-between gap-3 px-px pt-3 text-[12px] font-semibold max-[620px]:pt-2 max-[620px]:text-[11px]">
+      <div className="flex items-center justify-between gap-3 px-px pt-3 text-[13px] font-semibold max-[620px]:pt-2 max-[620px]:text-[12px]">
         <span className="font-medium">
-          <span className="mr-[5px] text-[10px] font-semibold text-pine">
+          <span className="mr-[5px] text-[11px] font-semibold text-pine">
             {project.number} /
           </span>
           {project.name}
@@ -90,7 +90,7 @@ export function ProjectCard({ project }: { project: Project }) {
             className="ml-1 inline-block text-pine transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
         </span>
-        <span className="text-[10px] font-medium text-foreground/75 max-[620px]:text-[9px]">
+        <span className="text-[11px] font-medium text-foreground/80 max-[620px]:text-[10px]">
           {project.category}
         </span>
       </div>

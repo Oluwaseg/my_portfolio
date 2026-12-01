@@ -11,8 +11,8 @@ export function AboutSection() {
       aria-labelledby="about-title"
     >
       <div className="absolute left-[clamp(28px,8.4vw,138px)] right-[clamp(28px,8.4vw,138px)] top-[clamp(38px,7vh,70px)] flex items-center justify-between max-[900px]:left-[6vw] max-[900px]:right-[6vw] max-[620px]:left-6 max-[620px]:right-6 max-[620px]:top-[6vh]">
-        <span className="text-[9px] font-semibold tracking-[0.1em] text-foreground/75 max-[620px]:text-[8px]">
-          40°41&apos; N — 73°59&apos; W
+        <span className="text-[10px] font-semibold tracking-[0.08em] text-foreground/80 max-[620px]:text-[9px]">
+          OGUN STATE, NIGERIA
         </span>
       </div>
 
@@ -29,24 +29,24 @@ export function AboutSection() {
           <p className="mb-[18px] mt-0 font-heading text-[22px] leading-[1.25] text-pine max-[620px]:mb-3 max-[620px]:text-[20px]">
             The best work starts with paying attention.
           </p>
-          <p className="mb-3 mt-0 text-[10px] font-semibold tracking-[0.1em] text-foreground/75">
+          <p className="mb-3 mt-0 text-[11px] font-semibold tracking-[0.08em] text-foreground/80">
             A NOTE ON THE WORK
           </p>
-          <p className="mb-[14px] mt-0 text-[14px] font-medium leading-[1.7] text-foreground/80 max-[620px]:mb-[10px] max-[620px]:text-[12px] max-[620px]:leading-[1.7]">
+          <p className="mb-[14px] mt-0 text-[15px] font-medium leading-[1.65] text-foreground/85 max-[620px]:mb-[10px] max-[620px]:text-[13px] max-[620px]:leading-[1.65]">
             I like the in-between — where a good question meets a clear point of
             view. Over the past few years I’ve helped small teams find their
             voice, shape their story, and bring thoughtful ideas into the world.
           </p>
-          <p className="mb-2 mt-0 text-[9px] font-bold tracking-[0.08em] text-pine">
+          <p className="mb-2 mt-0 text-[10px] font-bold tracking-[0.06em] text-pine">
             SAMPLE PROFILE — REPLACE BEFORE LAUNCH
           </p>
-          <p className="mb-[14px] mt-0 text-[14px] font-medium leading-[1.7] text-foreground/80 max-[620px]:mb-[10px] max-[620px]:text-[12px] max-[620px]:leading-[1.7]">
+          <p className="mb-[14px] mt-0 text-[15px] font-medium leading-[1.65] text-foreground/85 max-[620px]:mb-[10px] max-[620px]:text-[13px] max-[620px]:leading-[1.65]">
             This is a placeholder for your real story, the way you work, and the
             details that make your practice yours.
           </p>
           <a
             href="#contact"
-            className="mt-[10px] inline-flex items-center gap-[18px] border-b border-border pb-2 text-[10px] font-bold transition-[gap,color] duration-200 hover:gap-6 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
+            className="mt-[10px] inline-flex items-center gap-[18px] border-b border-border pb-2 text-[11px] font-bold transition-[gap,color] duration-200 hover:gap-6 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
           >
             More about my approach
             <ArrowUpRight aria-hidden="true" size={14} className="text-pine" />
@@ -54,7 +54,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      <div className="absolute bottom-[clamp(29px,5vh,52px)] left-[clamp(28px,8.4vw,138px)] right-[clamp(28px,8.4vw,138px)] flex justify-between border-t border-border pt-[13px] text-[9px] font-semibold tracking-[0.08em] text-foreground/75 max-[900px]:left-[6vw] max-[900px]:right-[6vw] max-[620px]:bottom-[27px] max-[620px]:left-6 max-[620px]:right-6 max-[620px]:text-[8px]">
+      <div className="absolute bottom-[clamp(29px,5vh,52px)] left-[clamp(28px,8.4vw,138px)] right-[clamp(28px,8.4vw,138px)] flex justify-between border-t border-border pt-[13px] text-[10px] font-semibold tracking-[0.06em] text-foreground/80 max-[900px]:left-[6vw] max-[900px]:right-[6vw] max-[620px]:bottom-[27px] max-[620px]:left-6 max-[620px]:right-6 max-[620px]:text-[9px]">
         <span>GOOD QUESTIONS, BETTER COMPANY.</span>
         <span>INDEPENDENT BY CHOICE.</span>
       </div>

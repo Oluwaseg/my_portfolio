@@ -19,7 +19,7 @@ export function ContactSection() {
           <br />
           something <em className="font-normal text-pine">matter.</em>
         </h2>
-        <p className="mb-1 mt-0 text-[12px] font-semibold tracking-[0.08em] text-foreground/80">
+        <p className="mb-1 mt-0 text-[13px] font-semibold tracking-[0.06em] text-foreground/85">
           HAVE SOMETHING IN MIND?
         </p>
         <a
@@ -31,35 +31,35 @@ export function ContactSection() {
         </a>
       </div>
 
-      <div className="absolute right-[clamp(34px,10vw,170px)] top-[clamp(48px,10vh,105px)] flex size-[110px] rotate-[9deg] flex-col items-center justify-center rounded-full border border-pine text-center text-[9px] font-semibold leading-[1.5] tracking-[0.08em] text-pine max-[900px]:right-[8vw] max-[620px]:right-[22px] max-[620px]:top-[35px] max-[620px]:size-[76px] max-[620px]:text-[7px]">
+      <div className="absolute right-[clamp(34px,10vw,170px)] top-[clamp(48px,10vh,105px)] flex size-[110px] rotate-[9deg] flex-col items-center justify-center rounded-full border border-pine text-center text-[10px] font-semibold leading-[1.45] tracking-[0.06em] text-pine max-[900px]:right-[8vw] max-[620px]:right-[22px] max-[620px]:top-[35px] max-[620px]:size-[76px] max-[620px]:text-[8px]">
         OPEN FOR
         <br />
         SELECT PROJECTS
         <br />
-        <span className="text-[8px] max-[620px]:text-[7px]">— 2025 / 26</span>
+        <span className="text-[9px] max-[620px]:text-[8px]">— 2026</span>
       </div>
 
-      <div className="absolute bottom-[clamp(34px,6vh,62px)] left-[clamp(28px,8.4vw,138px)] right-[clamp(28px,8.4vw,138px)] flex items-end justify-between border-t border-border pt-4 text-[9px] font-semibold tracking-[0.08em] text-foreground/75 max-[900px]:left-[6vw] max-[900px]:right-[6vw] max-[620px]:bottom-6 max-[620px]:left-6 max-[620px]:right-6 max-[620px]:pt-3 max-[620px]:text-[8px]">
+      <div className="absolute bottom-[clamp(34px,6vh,62px)] left-[clamp(28px,8.4vw,138px)] right-[clamp(28px,8.4vw,138px)] flex items-end justify-between border-t border-border pt-4 text-[10px] font-semibold tracking-[0.06em] text-foreground/80 max-[900px]:left-[6vw] max-[900px]:right-[6vw] max-[620px]:bottom-6 max-[620px]:left-6 max-[620px]:right-6 max-[620px]:pt-3 max-[620px]:text-[9px]">
         <span className="max-w-[110px]">OR FIND ME IN THE USUAL PLACES</span>
         <div className="flex gap-[18px] max-[620px]:gap-[10px]">
           <a
             href="#contact"
             aria-label="Instagram placeholder; replace before launch"
-            className="text-[10px] font-semibold tracking-normal text-foreground transition-colors hover:text-pine max-[620px]:text-[9px]"
+            className="text-[11px] font-semibold tracking-normal text-foreground transition-colors hover:text-pine max-[620px]:text-[10px]"
           >
             Instagram <ArrowUpRight aria-hidden="true" size={11} />
           </a>
           <a
             href="#contact"
             aria-label="LinkedIn placeholder; replace before launch"
-            className="text-[10px] font-semibold tracking-normal text-foreground transition-colors hover:text-pine max-[620px]:text-[9px]"
+            className="text-[11px] font-semibold tracking-normal text-foreground transition-colors hover:text-pine max-[620px]:text-[10px]"
           >
             LinkedIn <ArrowUpRight aria-hidden="true" size={11} />
           </a>
         </div>
       </div>
 
-      <p className="absolute right-[clamp(28px,8.4vw,138px)] top-[clamp(28px,5vh,50px)] m-0 text-[8px] font-semibold tracking-[0.08em] text-foreground/75 max-[900px]:right-[6vw] max-[620px]:bottom-[64px] max-[620px]:right-6 max-[620px]:top-auto max-[620px]:text-[7px]">
+      <p className="absolute right-[clamp(28px,8.4vw,138px)] top-[clamp(28px,5vh,50px)] m-0 text-[9px] font-semibold tracking-[0.06em] text-foreground/80 max-[900px]:right-[6vw] max-[620px]:bottom-[64px] max-[620px]:right-6 max-[620px]:top-auto max-[620px]:text-[8px]">
         DEMO DETAILS — REPLACE BEFORE LAUNCH
       </p>
       <SectionIndex number="04" className="max-[620px]:bottom-[92px]" />

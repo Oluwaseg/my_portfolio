@@ -7,14 +7,14 @@ export function LocalTime() {
 
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/New_York",
+      timeZone: "Africa/Lagos",
       hour: "numeric",
       minute: "2-digit",
       hour12: true,
     });
 
     const updateTime = () => {
-      setTime(`${formatter.format(new Date())} NY`);
+      setTime(`${formatter.format(new Date())} WAT`);
     };
 
     updateTime();
@@ -26,4 +26,14 @@ export function LocalTime() {
   }, []);
 
   return <span>{time}</span>;
+}
+
+export function CurrentYear() {
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
+  return <>{year ?? "—"}</>;
 }
