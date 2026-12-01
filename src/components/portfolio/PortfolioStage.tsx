@@ -97,8 +97,8 @@ export function PortfolioStage() {
       className="min-h-0 snap-y snap-mandatory scroll-smooth overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto"
     >
       <HeroSection />
-      <WorkSection />
       <AboutSection />
+      <WorkSection />
       <ContactSection />
     </main>
   );
