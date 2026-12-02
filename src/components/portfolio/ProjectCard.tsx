@@ -113,92 +113,88 @@ function ProjectVisual({ project }: { project: Project }) {
         if (nextOpen) setActiveIndex(0);
       }}
     >
-      <DialogTrigger asChild>
-        <button
-          type="button"
-          aria-label={`Open project gallery for ${project.title}, ${media.length} ${
-            media.length === 1 ? "item" : "items"
-          }`}
-          className="group/media relative block aspect-video w-full overflow-hidden bg-frame text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
-        >
-          {thumbnails.length > 0 ? (
+      <DialogTrigger
+        type="button"
+        aria-label={`Open project gallery for ${project.title}, ${media.length} ${
+          media.length === 1 ? "item" : "items"
+        }`}
+        className="group/media relative block aspect-video w-full overflow-hidden bg-frame text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+      >
+        {thumbnails.length > 0 ? (
+          <div
+            className={`grid h-full w-full gap-1 ${
+              thumbnails.length === 2
+                ? "grid-cols-2"
+                : "grid-cols-2 grid-rows-2"
+            }`}
+          >
+            {thumbnails.map((src, imageIndex) => {
+              const isOnlyImage = thumbnails.length === 1;
+              const firstOfThree =
+                thumbnails.length === 3 && imageIndex === 0;
+              const isLastThumbnail = imageIndex === thumbnails.length - 1;
+
+              return (
+                <div
+                  key={`${project._id}-thumbnail-${imageIndex}`}
+                  className={[
+                    "relative min-h-0 min-w-0 overflow-hidden",
+                    isOnlyImage ? "col-span-2 row-span-2" : "",
+                    firstOfThree ? "row-span-2" : "",
+                  ].join(" ")}
+                >
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover/media:scale-[1.035] motion-reduce:transition-none"
+                  />
+
+                  {isLastThumbnail && media.length > 1 && (
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-white/30 bg-background/95 px-2.5 py-1.5 text-[10px] font-bold text-foreground shadow-sm">
+                      {project.video && <Play aria-hidden="true" size={11} />}
+                      <Images aria-hidden="true" size={12} />
+                      VIEW {media.length} ITEMS
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="relative grid h-full place-items-center overflow-hidden bg-pine text-background">
             <div
-              className={`grid h-full w-full gap-1 ${
-                thumbnails.length === 2
-                  ? "grid-cols-2"
-                  : "grid-cols-2 grid-rows-2"
-              }`}
-            >
-              {thumbnails.map((src, imageIndex) => {
-                const isOnlyImage = thumbnails.length === 1;
-                const firstOfThree =
-                  thumbnails.length === 3 && imageIndex === 0;
-                const isLastThumbnail = imageIndex === thumbnails.length - 1;
-
-                return (
-                  <div
-                    key={`${project._id}-thumbnail-${imageIndex}`}
-                    className={[
-                      "relative min-h-0 min-w-0 overflow-hidden",
-                      isOnlyImage ? "col-span-2 row-span-2" : "",
-                      firstOfThree ? "row-span-2" : "",
-                    ].join(" ")}
-                  >
-                    <img
-                      src={src}
-                      alt=""
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover/media:scale-[1.035] motion-reduce:transition-none"
-                    />
-
-                    {isLastThumbnail && media.length > 1 && (
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-white/30 bg-background/95 px-2.5 py-1.5 text-[10px] font-bold text-foreground shadow-sm">
-                        {project.video && (
-                          <Play aria-hidden="true" size={11} />
-                        )}
-                        <Images aria-hidden="true" size={12} />
-                        VIEW {media.length} ITEMS
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="relative grid h-full place-items-center overflow-hidden bg-pine text-background">
-              <div
+              aria-hidden="true"
+              className="absolute inset-5 border border-background/25"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -right-12 -top-20 size-64 rounded-full border border-citron/35"
+            />
+            <span className="relative grid size-14 place-items-center rounded-full border border-citron/55 bg-background/10">
+              <Play
                 aria-hidden="true"
-                className="absolute inset-5 border border-background/25"
+                size={20}
+                fill="currentColor"
+                className="translate-x-0.5"
               />
-              <div
-                aria-hidden="true"
-                className="absolute -right-12 -top-20 size-64 rounded-full border border-citron/35"
-              />
-              <span className="relative grid size-14 place-items-center rounded-full border border-citron/55 bg-background/10">
-                <Play
-                  aria-hidden="true"
-                  size={20}
-                  fill="currentColor"
-                  className="translate-x-0.5"
-                />
-              </span>
-              <span className="absolute bottom-5 text-[10px] font-bold tracking-[0.16em]">
-                PLAY PROJECT VIDEO
-              </span>
-            </div>
-          )}
-
-          {media.length === 1 && (
-            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-white/30 bg-background/95 px-2.5 py-1.5 text-[10px] font-bold text-foreground shadow-sm">
-              {currentMedia?.type === "video" ? (
-                <Play aria-hidden="true" size={11} />
-              ) : (
-                <Images aria-hidden="true" size={12} />
-              )}
-              VIEW {currentMedia?.type === "video" ? "VIDEO" : "IMAGE"}
             </span>
-          )}
-        </button>
+            <span className="absolute bottom-5 text-[10px] font-bold tracking-[0.16em]">
+              PLAY PROJECT VIDEO
+            </span>
+          </div>
+        )}
+
+        {media.length === 1 && (
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-white/30 bg-background/95 px-2.5 py-1.5 text-[10px] font-bold text-foreground shadow-sm">
+            {currentMedia?.type === "video" ? (
+              <Play aria-hidden="true" size={11} />
+            ) : (
+              <Images aria-hidden="true" size={12} />
+            )}
+            VIEW {currentMedia?.type === "video" ? "VIDEO" : "IMAGE"}
+          </span>
+        )}
       </DialogTrigger>
 
       <DialogContent className="flex h-dvh w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 bg-background p-0 shadow-2xl sm:h-[94dvh] sm:w-[96vw] sm:max-w-[1600px] sm:rounded-xl sm:border">
