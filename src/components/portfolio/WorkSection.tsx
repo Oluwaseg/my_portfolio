@@ -174,7 +174,7 @@ export function WorkSection({
       </div>
 
       <SectionIndex
-        number="02"
+        number="03"
         className="bottom-6 left-6 md:left-[clamp(28px,8.4vw,138px)]"
       />
     </section>

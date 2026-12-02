@@ -1,68 +1,216 @@
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Mail,
+  Phone,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { SectionIndex } from "./SectionIndex";
+import {
+  faGithub,
+  faLinkedin,
+  faXTwitter,
+} from "@fortawesome/free-brands-svg-icons";
+import { BrandMark, type BrandIcon } from "./BrandMark";
+
+type ContactLink = {
+  label: string;
+  detail: string;
+  href: string;
+  external?: boolean;
+} & (
+  | { icon: BrandIcon; iconType: "brand" }
+  | { icon: LucideIcon; iconType: "lucide" }
+);
+
+const contactLinks = [
+  {
+    label: "GitHub",
+    detail: "@oluwaseg",
+    href: "https://github.com/oluwaseg",
+    icon: faGithub,
+    iconType: "brand",
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    detail: "Samuel Oluwasegun",
+    href: "https://www.linkedin.com/in/samuel-oluwasegun-39ab37253",
+    icon: faLinkedin,
+    iconType: "brand",
+    external: true,
+  },
+  {
+    label: "X",
+    detail: "@SamuelOluw10759",
+    href: "https://x.com/SamuelOluw10759",
+    icon: faXTwitter,
+    iconType: "brand",
+    external: true,
+  },
+  {
+    label: "Phone",
+    detail: "+234 904 809 5407",
+    href: "tel:+2349048095407",
+    icon: Phone,
+    iconType: "lucide",
+  },
+] satisfies ContactLink[];
+
+function ContactIcon({ link }: { link: ContactLink }) {
+  if (link.iconType === "brand") {
+    return <BrandMark icon={link.icon} size={18} />;
+  }
+
+  const Icon = link.icon;
+  return <Icon aria-hidden="true" size={18} strokeWidth={1.7} />;
+}
 
 export function ContactSection() {
   return (
     <section
       id="contact"
       data-section="contact"
-      className="relative flex h-full min-h-full snap-start snap-always flex-col items-start justify-center bg-frame px-[clamp(28px,8.4vw,138px)] pb-[clamp(34px,6vh,76px)] pt-[clamp(34px,6vh,76px)] opacity-100 transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[revealed=false]:translate-y-[15px] data-[revealed=false]:opacity-[0.68] motion-reduce:transition-none max-[900px]:px-[6vw] max-[620px]:h-auto max-[620px]:min-h-full max-[620px]:px-6 max-[620px]:pb-[60px] max-[620px]:pt-[15vh]"
       data-revealed="true"
       aria-labelledby="contact-title"
+      className="relative flex min-h-full snap-start snap-always flex-col justify-center overflow-hidden bg-frame px-6 pb-24 pt-12 opacity-100 transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[revealed=false]:translate-y-[15px] data-[revealed=false]:opacity-[0.68] motion-reduce:transition-none md:px-[clamp(28px,8.4vw,138px)] md:pb-28 md:pt-[clamp(40px,7vh,84px)]"
     >
-      <div className="max-w-4xl">
-        <h2
-          id="contact-title"
-          className="m-0 mb-[25px] font-heading text-[clamp(58px,8vw,112px)] leading-[0.98] tracking-[-0.045em] max-[620px]:text-[clamp(61px,15vw,88px)] min-[621px]:max-[900px]:text-[clamp(60px,7vw,90px)] [@media(max-height:700px)_and_(min-width:621px)]:text-[clamp(60px,7vw,90px)]"
-        >
-          Let’s make
-          <br />
-          something <em className="font-normal text-pine">matter.</em>
-        </h2>
-        <p className="mb-1 mt-0 text-[13px] font-semibold tracking-[0.06em] text-foreground/85">
-          HAVE SOMETHING IN MIND?
-        </p>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-1/2 hidden size-[30rem] -translate-y-1/2 rounded-full border border-pine/10 lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 top-1/2 hidden size-[22rem] -translate-y-1/2 rounded-full border border-pine/10 lg:block"
+      />
+
+      <div className="relative mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
+        <div>
+          <p className="mb-6 flex items-center gap-3 text-[10px] font-bold tracking-[0.16em] text-muted-text">
+            <span className="h-px w-6 bg-pine" />
+            CONTACT / SAY HELLO
+          </p>
+
+          <h2
+            id="contact-title"
+            className="mb-6 max-w-3xl font-heading text-[clamp(52px,8vw,108px)] leading-[0.94] tracking-[-0.045em]"
+          >
+            Have a good
+            <br />
+            idea? Let’s
+            <br />
+            <em className="font-normal text-pine">talk about it.</em>
+          </h2>
+
+          <p className="mb-8 max-w-xl text-[15px] leading-[1.8] text-foreground/75 sm:text-base">
+            Have a project, an idea, or a technical challenge? Send me a note.
+            I’d be glad to hear what you’re building.
+          </p>
+
+          <a
+            href="mailto:oluwasegunsam56@gmail.com"
+            className="group inline-flex min-h-14 items-center justify-between gap-8 border border-pine bg-pine px-5 py-3 text-background transition-colors hover:bg-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine sm:min-w-[min(100%,400px)] sm:px-6"
+          >
+            <span className="flex min-w-0 items-center gap-3">
+              <Mail aria-hidden="true" size={18} className="shrink-0" />
+              <span className="truncate text-sm font-semibold sm:text-base">
+                oluwasegunsam56@gmail.com
+              </span>
+            </span>
+
+            <ArrowUpRight
+              aria-hidden="true"
+              size={18}
+              className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </a>
+
+          <p className="mb-0 mt-3 text-xs text-muted-text">
+            Email is the best way to reach me.
+          </p>
+        </div>
+
+        <aside className="relative border border-border/80 bg-background/80 p-5 shadow-[0_20px_60px_rgba(32,39,32,0.06)] sm:p-7">
+          <div className="mb-6 flex items-start justify-between gap-4 border-b border-border/80 pb-5">
+            <div>
+              <p className="mb-2 text-[10px] font-bold tracking-[0.14em] text-muted-text">
+                ELSEWHERE
+              </p>
+              <h3 className="m-0 font-heading text-2xl leading-tight sm:text-3xl">
+                Find me online.
+              </h3>
+            </div>
+
+            <span className="grid size-10 shrink-0 place-items-center border border-pine/20 bg-citron/35 text-pine">
+              <ArrowDownRight aria-hidden="true" size={18} />
+            </span>
+          </div>
+
+          <nav aria-label="Contact links">
+            <ul className="m-0 list-none p-0">
+              {contactLinks.map((link, index) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    aria-label={`${link.label}: ${link.detail}`}
+                    {...(link.external
+                      ? {
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                        }
+                      : {})}
+                    className="group flex items-center gap-4 border-b border-border/70 py-4 transition-colors last:border-b-0 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+                  >
+                    <span className="grid size-11 shrink-0 place-items-center border border-border bg-background text-pine transition-colors group-hover:border-pine/40 group-hover:bg-citron/25">
+                      <ContactIcon link={link} />
+                    </span>
+
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold">
+                        {link.label}
+                      </span>
+                      <span className="mt-1 block truncate text-xs text-muted-text">
+                        {link.detail}
+                      </span>
+                    </span>
+
+                    <span className="font-mono text-[10px] text-muted-text">
+                      0{index + 1}
+                    </span>
+
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      size={15}
+                      className="shrink-0 text-pine transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-5 flex items-center gap-2 border-t border-border/70 pt-4 text-xs text-muted-text">
+            <span className="size-2 rounded-full bg-pine" />
+            <span>Based in Nigeria · Working worldwide</span>
+          </div>
+        </aside>
+      </div>
+
+      <div className="relative mx-auto mt-12 flex w-full max-w-6xl items-center justify-between border-t border-border/80 pt-4 text-[9px] font-semibold tracking-[0.12em] text-muted-text sm:mt-16 sm:text-[10px]">
+        <span>THANK YOU FOR MAKING IT THIS FAR.</span>
         <a
-          href="mailto:hello@example.com"
-          className="inline-flex items-center gap-4 border-b border-border pb-[9px] text-[clamp(12px,1.4vw,17px)] transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
+          href="#home"
+          className="inline-flex items-center gap-2 transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
         >
-          hello@example.com
-          <ArrowUpRight aria-hidden="true" size={16} className="text-pine" />
+          BACK TO TOP
+          <ArrowUpRight aria-hidden="true" size={13} className="text-pine" />
         </a>
       </div>
 
-      <div className="absolute right-[clamp(34px,10vw,170px)] top-[clamp(48px,10vh,105px)] flex size-[110px] rotate-[9deg] flex-col items-center justify-center rounded-full border border-pine text-center text-[10px] font-semibold leading-[1.45] tracking-[0.06em] text-pine max-[900px]:right-[8vw] max-[620px]:right-[22px] max-[620px]:top-[35px] max-[620px]:size-[76px] max-[620px]:text-[8px]">
-        OPEN FOR
-        <br />
-        SELECT PROJECTS
-        <br />
-        <span className="text-[9px] max-[620px]:text-[8px]">— 2026</span>
-      </div>
-
-      <div className="absolute bottom-[clamp(34px,6vh,62px)] left-[clamp(28px,8.4vw,138px)] right-[clamp(28px,8.4vw,138px)] flex items-end justify-between border-t border-border pt-4 text-[10px] font-semibold tracking-[0.06em] text-foreground/80 max-[900px]:left-[6vw] max-[900px]:right-[6vw] max-[620px]:bottom-6 max-[620px]:left-6 max-[620px]:right-6 max-[620px]:pt-3 max-[620px]:text-[9px]">
-        <span className="max-w-[110px]">OR FIND ME IN THE USUAL PLACES</span>
-        <div className="flex gap-[18px] max-[620px]:gap-[10px]">
-          <a
-            href="#contact"
-            aria-label="Instagram placeholder; replace before launch"
-            className="text-[11px] font-semibold tracking-normal text-foreground transition-colors hover:text-pine max-[620px]:text-[10px]"
-          >
-            Instagram <ArrowUpRight aria-hidden="true" size={11} />
-          </a>
-          <a
-            href="#contact"
-            aria-label="LinkedIn placeholder; replace before launch"
-            className="text-[11px] font-semibold tracking-normal text-foreground transition-colors hover:text-pine max-[620px]:text-[10px]"
-          >
-            LinkedIn <ArrowUpRight aria-hidden="true" size={11} />
-          </a>
-        </div>
-      </div>
-
-      <p className="absolute right-[clamp(28px,8.4vw,138px)] top-[clamp(28px,5vh,50px)] m-0 text-[9px] font-semibold tracking-[0.06em] text-foreground/80 max-[900px]:right-[6vw] max-[620px]:bottom-[64px] max-[620px]:right-6 max-[620px]:top-auto max-[620px]:text-[8px]">
-        DEMO DETAILS — REPLACE BEFORE LAUNCH
-      </p>
-      <SectionIndex number="04" className="max-[620px]:bottom-[92px]" />
+      <SectionIndex
+        number="04"
+        className="bottom-6 left-6 md:left-[clamp(28px,8.4vw,138px)]"
+      />
     </section>
   );
 }

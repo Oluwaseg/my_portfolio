@@ -1,12 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 
 const getLinks = (projectCount: number) => [
+  { href: "#about", label: "About" },
   {
     href: "#work",
     label: "Work",
     count: String(projectCount).padStart(2, "0"),
   },
-  { href: "#about", label: "About" },
   { href: "#contact", label: "Let’s talk", contact: true },
 ];
 

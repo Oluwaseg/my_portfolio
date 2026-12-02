@@ -1,4 +1,8 @@
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import {
+  faGithub,
+  faLinkedin,
+  faXTwitter,
+} from "@fortawesome/free-brands-svg-icons";
 import {
   ArrowDown,
   ArrowRight,
@@ -9,13 +13,14 @@ import {
 } from "lucide-react";
 import { SectionIndex } from "./SectionIndex";
 import { HeroIntro } from "./HeroIntro";
+import { BrandMark, type BrandIcon } from "./BrandMark";
 
 type SocialLink =
   | {
       label: string;
       href: string;
       username: string;
-      icon: typeof faGithub | typeof faLinkedin;
+      icon: BrandIcon;
       iconType: "brand";
       external: true;
     }
@@ -45,6 +50,14 @@ const socialLinks = [
     external: true,
   },
   {
+    label: "X",
+    href: "https://x.com/SamuelOluw10759",
+    username: "@SamuelOluw10759",
+    icon: faXTwitter,
+    iconType: "brand",
+    external: true,
+  },
+  {
     label: "Email",
     href: "mailto:oluwasegunsam56@gmail.com",
     username: "oluwasegunsam56@gmail.com",
@@ -59,23 +72,6 @@ const socialLinks = [
     iconType: "lucide",
   },
 ] satisfies SocialLink[];
-
-function BrandMark({ icon }: { icon: typeof faGithub | typeof faLinkedin }) {
-  const [width, height, , , pathData] = icon.icon;
-  const paths = Array.isArray(pathData) ? pathData : [pathData];
-
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-[15px] shrink-0"
-      viewBox={`0 0 ${width} ${height}`}
-    >
-      {paths.map((path, index) => (
-        <path key={`${icon.iconName}-${index}`} d={path} fill="currentColor" />
-      ))}
-    </svg>
-  );
-}
 
 function SocialIcon({ link }: { link: SocialLink }) {
   if (link.iconType === "brand") {
