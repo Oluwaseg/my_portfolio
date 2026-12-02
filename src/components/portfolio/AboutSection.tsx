@@ -1,67 +1,211 @@
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Code2,
+  Container,
+  Database,
+  Server,
+  Sparkles,
+  Workflow,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { SectionIndex } from "./SectionIndex";
+
+const expertiseAreas: {
+  title: string;
+  icon: LucideIcon;
+  skills: string[];
+}[] = [
+  {
+    title: "Frontend",
+    icon: Code2,
+    skills: [
+      "React",
+      "Next.js",
+      "Remix",
+      "Tailwind CSS",
+      "Angular",
+      "shadcn/ui",
+      "GSAP",
+      "Three.js",
+      "Framer Motion",
+    ],
+  },
+  {
+    title: "Backend & APIs",
+    icon: Server,
+    skills: [
+      "Node.js",
+      "Express.js",
+      "NestJS",
+      "REST APIs",
+      "GraphQL",
+      "JWT",
+      "OAuth2",
+    ],
+  },
+  {
+    title: "Data management",
+    icon: Database,
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+  },
+  {
+    title: "Testing & quality",
+    icon: BadgeCheck,
+    skills: ["Jest", "Supertest", "Cypress", "Postman", "TDD"],
+  },
+  {
+    title: "Delivery & DevOps",
+    icon: Container,
+    skills: ["Docker", "GitHub Actions", "CI/CD", "DevOps"],
+  },
+  {
+    title: "AI & automation",
+    icon: Workflow,
+    skills: [
+      "n8n",
+      "OpenAI API",
+      "LLM integrations",
+      "AI agents",
+      "Workflow automation",
+      "Prompt engineering",
+    ],
+  },
+];
 
 export function AboutSection() {
   return (
     <section
       id="about"
       data-section="about"
-      className="relative flex h-full min-h-full snap-start snap-always flex-col justify-center bg-frame px-[clamp(28px,8.4vw,138px)] pb-[clamp(34px,6vh,76px)] pt-[clamp(34px,6vh,76px)] opacity-100 transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[revealed=false]:translate-y-[15px] data-[revealed=false]:opacity-[0.68] motion-reduce:transition-none max-[900px]:px-[6vw] max-[620px]:h-auto max-[620px]:justify-center max-[620px]:px-6 max-[620px]:pb-[60px] max-[620px]:pt-[31px]"
       data-revealed="true"
       aria-labelledby="about-title"
+      className="relative flex min-h-full snap-start snap-always flex-col justify-center bg-frame px-6 pb-24 pt-12 opacity-100 transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[revealed=false]:translate-y-[15px] data-[revealed=false]:opacity-[0.68] motion-reduce:transition-none md:px-[clamp(28px,8.4vw,138px)] md:pb-[clamp(88px,11vh,120px)] md:pt-[clamp(34px,6vh,76px)]"
     >
-      <div className="absolute left-[clamp(28px,8.4vw,138px)] right-[clamp(28px,8.4vw,138px)] top-[clamp(38px,7vh,70px)] flex items-center justify-between max-[900px]:left-[6vw] max-[900px]:right-[6vw] max-[620px]:left-6 max-[620px]:right-6 max-[620px]:top-[6vh]">
-        <span className="text-[10px] font-semibold tracking-[0.08em] text-foreground/80 max-[620px]:text-[9px]">
-          OGUN STATE, NIGERIA
-        </span>
+      <div className="mb-8 border-b border-border/70 pb-4 md:mb-10">
+        <p className="m-0 flex items-center gap-3 text-[10px] font-bold tracking-[0.16em] text-foreground/70 sm:text-[11px]">
+          <span className="h-px w-6 bg-pine" />
+          ABOUT &amp; EXPERTISE
+        </p>
       </div>
 
-      <div className="grid grid-cols-[1.2fr_0.8fr] items-center gap-[7vw] max-[900px]:gap-[4vw] max-[620px]:mt-[14vh] max-[620px]:block">
-        <h2
-          id="about-title"
-          className="m-0 font-heading text-[clamp(43px,6.3vw,83px)] leading-[0.98] tracking-[-0.04em] max-[620px]:mb-6 max-[620px]:text-[clamp(45px,12vw,62px)] min-[621px]:max-[900px]:text-[clamp(43px,5.4vw,69px)] [@media(max-height:700px)_and_(min-width:621px)]:text-[clamp(43px,5.4vw,69px)]"
-        >
-          Curious by nature.
-          <br />
-          <em className="font-normal text-pine">Intentional by design.</em>
-        </h2>
-        <div className="max-w-[330px] max-[620px]:max-w-none">
-          <p className="mb-[18px] mt-0 font-heading text-[22px] leading-[1.25] text-pine max-[620px]:mb-3 max-[620px]:text-[20px]">
-            The best work starts with paying attention.
+      <div className="grid gap-10 md:grid-cols-[0.82fr_1.18fr] md:gap-[5vw]">
+        <div className="flex flex-col justify-center">
+          <p className="mb-4 text-[11px] font-bold tracking-[0.12em] text-pine sm:text-xs">
+            3+ YEARS IN PRODUCTION
           </p>
-          <p className="mb-3 mt-0 text-[11px] font-semibold tracking-[0.08em] text-foreground/80">
-            A NOTE ON THE WORK
+
+          <h2
+            id="about-title"
+            className="mb-6 max-w-[540px] font-heading text-[clamp(42px,5.2vw,72px)] leading-[1.02] tracking-[-0.04em]"
+          >
+            From architecture
+            <br />
+            to <em className="font-normal text-pine">deployment.</em>
+          </h2>
+
+          <p className="mb-5 max-w-[490px] text-[15px] font-medium leading-[1.8] text-foreground/85 sm:text-base">
+            I’m a full-stack engineer with 3+ years of production experience
+            shipping complete products for fintech, SaaS, and e-commerce
+            clients—from architecture through deployment.
           </p>
-          <p className="mb-[14px] mt-0 text-[15px] font-medium leading-[1.65] text-foreground/85 max-[620px]:mb-[10px] max-[620px]:text-[13px] max-[620px]:leading-[1.65]">
-            I like the in-between — where a good question meets a clear point of
-            view. Over the past few years I’ve helped small teams find their
-            voice, shape their story, and bring thoughtful ideas into the world.
+
+          <p className="mb-7 max-w-[490px] text-[15px] leading-[1.8] text-foreground/80 sm:text-base">
+            My core stack includes React, Next.js, Node.js, Express, NestJS,
+            and PostgreSQL. I’m also building deeper experience with AI
+            integrations and workflow automation, including OpenAI APIs, LLMs,
+            and n8n.
           </p>
-          <p className="mb-2 mt-0 text-[10px] font-bold tracking-[0.06em] text-pine">
-            SAMPLE PROFILE — REPLACE BEFORE LAUNCH
-          </p>
-          <p className="mb-[14px] mt-0 text-[15px] font-medium leading-[1.65] text-foreground/85 max-[620px]:mb-[10px] max-[620px]:text-[13px] max-[620px]:leading-[1.65]">
-            This is a placeholder for your real story, the way you work, and the
-            details that make your practice yours.
-          </p>
+
+          <div className="mb-7 flex flex-wrap gap-2">
+            {["Fintech", "SaaS", "E-commerce"].map((field) => (
+              <span
+                key={field}
+                className="border border-border/80 px-3 py-1.5 text-[11px] font-semibold text-foreground/75 sm:text-xs"
+              >
+                {field}
+              </span>
+            ))}
+          </div>
+
           <a
             href="#contact"
-            className="mt-[10px] inline-flex items-center gap-[18px] border-b border-border pb-2 text-[11px] font-bold transition-[gap,color] duration-200 hover:gap-6 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
+            className="group inline-flex w-fit items-center gap-3 border-b border-border pb-2 text-xs font-bold transition-[gap,color] duration-200 hover:gap-5 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
           >
-            More about my approach
-            <ArrowUpRight aria-hidden="true" size={14} className="text-pine" />
+            Let’s talk about a project
+            <ArrowUpRight
+              aria-hidden="true"
+              size={15}
+              className="text-pine"
+            />
           </a>
+        </div>
+
+        <div className="flex flex-col justify-center">
+          <div className="mb-5">
+            <p className="mb-2 text-[10px] font-bold tracking-[0.15em] text-foreground/60 sm:text-[11px]">
+              AREAS OF EXPERTISE
+            </p>
+            <p className="m-0 max-w-[440px] text-sm leading-relaxed text-foreground/75">
+              A cross-stack toolkit for building, testing, and shipping
+              production software.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {expertiseAreas.map(({ title, icon: Icon, skills }, index) => (
+              <article
+                key={title}
+                className="border border-border/70 bg-background/45 p-4 transition-colors hover:border-pine/35 hover:bg-background/75"
+              >
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <Icon
+                      aria-hidden="true"
+                      size={16}
+                      strokeWidth={1.8}
+                      className="shrink-0 text-pine"
+                    />
+                    <h3 className="m-0 text-[13px] font-bold tracking-[0.01em] sm:text-sm">
+                      {title}
+                    </h3>
+                  </div>
+
+                  <span className="font-mono text-[10px] text-foreground/45">
+                    0{index + 1}
+                  </span>
+                </div>
+
+                <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                  {skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="border border-border/70 px-2 py-1.5 text-[11px] font-medium leading-none text-foreground/80 sm:text-xs"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="absolute bottom-[clamp(29px,5vh,52px)] left-[clamp(28px,8.4vw,138px)] right-[clamp(28px,8.4vw,138px)] flex justify-between border-t border-border pt-[13px] text-[10px] font-semibold tracking-[0.06em] text-foreground/80 max-[900px]:left-[6vw] max-[900px]:right-[6vw] max-[620px]:bottom-[27px] max-[620px]:left-6 max-[620px]:right-6 max-[620px]:text-[9px]">
-        <span>GOOD QUESTIONS, BETTER COMPANY.</span>
-        <span>INDEPENDENT BY CHOICE.</span>
-      </div>
       <SectionIndex
-        number="03"
-        className="bottom-[calc(clamp(26px,5vh,52px)+22px)] max-[620px]:bottom-[52px]"
+        number="02"
+        className="bottom-7 left-6 md:bottom-[clamp(29px,5vh,52px)] md:left-[clamp(28px,8.4vw,138px)]"
       />
+
+      <div className="absolute bottom-6 right-6 flex max-w-[calc(100%-9rem)] items-start gap-3 text-right md:bottom-[clamp(29px,5vh,52px)] md:right-[clamp(28px,8.4vw,138px)] md:max-w-[320px]">
+        <p className="m-0 text-xs leading-relaxed text-foreground/75 sm:text-sm">
+          I’m exploring practical ways to bring AI and automation into the
+          products I build.
+        </p>
+        <span className="grid size-9 shrink-0 place-items-center border border-pine/25 bg-background/50">
+          <Sparkles aria-hidden="true" size={16} className="text-pine" />
+        </span>
+      </div>
     </section>
   );
 }
