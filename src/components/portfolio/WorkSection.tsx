@@ -1,51 +1,182 @@
-import { Sparkles } from "lucide-react";
-import { projects } from "@/data/projects";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import type { Project } from "@/types/project";
 import { ProjectCard } from "./ProjectCard";
 import { SectionIndex } from "./SectionIndex";
 
-export function WorkSection() {
+function ProjectSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="border border-border/70 bg-background/70 p-3 motion-safe:animate-pulse sm:p-4"
+    >
+      <div className="aspect-video bg-frame" />
+      <div className="mt-5 h-3 w-28 bg-frame" />
+      <div className="mt-3 h-6 w-3/4 bg-frame" />
+      <div className="mt-3 h-3 w-full bg-frame" />
+      <div className="mt-2 h-3 w-4/5 bg-frame" />
+      <div className="mt-5 flex gap-2">
+        <div className="h-6 w-16 bg-frame" />
+        <div className="h-6 w-20 bg-frame" />
+        <div className="h-6 w-14 bg-frame" />
+      </div>
+    </div>
+  );
+}
+
+export function WorkSection({
+  projects,
+  projectsLoadError,
+  projectsLoading = false,
+}: {
+  projects: Project[];
+  projectsLoadError: boolean;
+  projectsLoading?: boolean;
+}) {
+  const featuredProject = projects.find((project) => project.featured);
+  const otherProjects = featuredProject
+    ? projects.filter((project) => project._id !== featuredProject._id)
+    : projects;
+
   return (
     <section
       id="work"
       data-section="work"
-      className="relative flex h-full min-h-full snap-start snap-always flex-col justify-center px-[clamp(28px,8.4vw,138px)] pb-[clamp(34px,6vh,76px)] pt-[clamp(32px,5vh,60px)] opacity-100 transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[revealed=false]:translate-y-[15px] data-[revealed=false]:opacity-[0.68] motion-reduce:transition-none max-[900px]:px-[6vw] max-[620px]:h-auto max-[620px]:justify-start max-[620px]:px-6 max-[620px]:pb-[60px] max-[620px]:pt-[8vh] [@media(max-height:700px)_and_(min-width:621px)]:pb-[45px] [@media(max-height:700px)_and_(min-width:621px)]:pt-[25px]"
       data-revealed="true"
       aria-labelledby="work-title"
+      aria-busy={projectsLoading}
+      className="relative min-h-full snap-start px-6 pb-24 pt-10 opacity-100 transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[revealed=false]:translate-y-[15px] data-[revealed=false]:opacity-[0.68] motion-reduce:transition-none md:px-[clamp(28px,8.4vw,138px)] md:pb-28 md:pt-[clamp(36px,6vh,72px)]"
     >
       <div className="mx-auto w-full max-w-6xl">
-        <div className="mb-[clamp(20px,4vh,38px)] flex items-end justify-between max-[620px]:mb-5 max-[620px]:block [@media(max-height:700px)_and_(min-width:621px)]:mb-[18px]">
-          <h2
-            id="work-title"
-            className="m-0 font-heading text-[clamp(43px,6vw,78px)] leading-[0.98] tracking-[-0.04em] max-[620px]:text-[clamp(45px,12vw,62px)] min-[621px]:max-[900px]:text-[clamp(43px,5.4vw,69px)]"
+        <header className="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-border/70 pb-5 md:mb-10 md:pb-6">
+          <div>
+            <p className="mb-3 flex items-center gap-3 text-[10px] font-bold tracking-[0.16em] text-muted-text">
+              <span className="h-px w-6 bg-pine" />
+              WORK / BUILT &amp; SHIPPED
+            </p>
+
+            <h2
+              id="work-title"
+              className="m-0 font-heading text-[clamp(43px,6vw,78px)] leading-[0.98] tracking-[-0.04em]"
+            >
+              Selected <em className="font-normal text-pine">work.</em>
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <p className="mb-1 hidden max-w-56 text-sm leading-relaxed text-muted-text md:block">
+              A selection of projects built across the stack.
+            </p>
+
+            <div
+              className="grid h-12 min-w-14 place-items-center border border-border bg-background px-3 font-mono text-sm text-pine"
+              aria-label={
+                projectsLoading && projects.length === 0
+                  ? "Loading projects"
+                  : `${projects.length} ${
+                      projects.length === 1 ? "project" : "projects"
+                    }`
+              }
+            >
+              {projectsLoading && projects.length === 0
+                ? "…"
+                : String(projects.length).padStart(2, "0")}
+            </div>
+          </div>
+        </header>
+
+        {projects.length > 0 ? (
+          <div className="space-y-8 md:space-y-10">
+            {projectsLoadError && (
+              <p
+                role="status"
+                className="border border-border bg-background px-4 py-3 text-sm text-muted-text"
+              >
+                Some project details couldn’t be refreshed. Showing the
+                projects already available.
+              </p>
+            )}
+
+            {featuredProject && (
+              <ProjectCard
+                project={featuredProject}
+                index={projects.indexOf(featuredProject)}
+                variant="featured"
+              />
+            )}
+
+            {otherProjects.length > 0 && (
+              <div>
+                {featuredProject && (
+                  <div className="mb-4 flex items-center justify-between border-b border-border/70 pb-3">
+                    <h3 className="m-0 text-[10px] font-bold tracking-[0.15em] text-muted-text">
+                      MORE PROJECTS
+                    </h3>
+
+                    <span className="font-mono text-[10px] text-muted-text">
+                      {String(otherProjects.length).padStart(2, "0")} ITEMS
+                    </span>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+                  {otherProjects.map((project) => (
+                    <ProjectCard
+                      key={project._id}
+                      project={project}
+                      index={projects.indexOf(project)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : projectsLoading ? (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+            <ProjectSkeleton />
+            <ProjectSkeleton />
+          </div>
+        ) : projectsLoadError ? (
+          <div
+            role="alert"
+            className="flex min-h-56 flex-col items-start justify-center border border-dashed border-border bg-background/50 px-6"
           >
-            Selected <em className="font-normal text-pine">work.</em>
-          </h2>
-          <p className="mb-1 ml-[20px] mr-[1vw] max-w-[240px] text-[14px] font-medium leading-[1.6] text-foreground/85 max-[900px]:max-w-[190px] max-[620px]:hidden">
-            <span className="mb-2 block text-[11px] font-semibold tracking-[0.06em] text-foreground/80">
-              A FEW RECENT THINGS
-            </span>
-            A small collection of collaborations, experiments, and ideas made
-            real.
-            <span className="mt-[10px] block text-[11px] font-semibold tracking-[0.06em] text-foreground/80">
-              2022 — 2025
-            </span>
+            <p className="mb-2 text-sm font-semibold">
+              Projects couldn’t be loaded.
+            </p>
+            <p className="m-0 text-sm text-muted-text">
+              Please try again later.
+            </p>
+          </div>
+        ) : (
+          <div className="grid min-h-56 place-items-center border border-dashed border-border bg-background/50 text-sm text-muted-text">
+            No projects available.
+          </div>
+        )}
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+          <p className="m-0 flex items-center gap-2 text-[10px] font-semibold tracking-[0.08em] text-muted-text">
+            <Sparkles aria-hidden="true" size={13} className="text-pine" />
+            A SELECTION OF BUILT WORK
           </p>
-        </div>
 
-        <div className="grid grid-cols-2 gap-[clamp(14px,2.5vw,38px)] max-[620px]:grid-cols-1 max-[620px]:gap-[14px]">
-          {projects.map((project) => (
-            <ProjectCard key={project.name} project={project} />
-          ))}
+          <a
+            href="#contact"
+            className="group inline-flex items-center gap-2 text-xs font-semibold text-muted-text transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
+          >
+            Have a project in mind?
+            <ArrowUpRight
+              aria-hidden="true"
+              size={14}
+              className="text-pine transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </a>
         </div>
-
-        <p className="absolute bottom-[clamp(28px,4.8vh,48px)] right-[clamp(28px,8.4vw,138px)] m-0 flex items-center text-[10px] font-semibold tracking-[0.04em] text-foreground/80 max-[900px]:right-[6vw] max-[620px]:bottom-6 max-[620px]:left-6 max-[620px]:right-6 max-[620px]:text-[9px]">
-          <Sparkles aria-hidden="true" size={12} className="text-pine" />
-          <span className="ml-[6px]">
-            SAMPLE PROJECTS — DETAILS AND LINKS TO BE REPLACED
-          </span>
-        </p>
       </div>
-      <SectionIndex number="02" className="max-[620px]:bottom-[41px]" />
+
+      <SectionIndex
+        number="02"
+        className="bottom-6 left-6 md:left-[clamp(28px,8.4vw,138px)]"
+      />
     </section>
   );
 }

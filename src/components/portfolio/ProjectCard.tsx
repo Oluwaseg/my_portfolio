@@ -1,99 +1,445 @@
-import { ArrowUpRight } from "lucide-react";
-import type { Project } from "@/data/projects";
+"use client";
 
-function OndaArtwork() {
-  return (
-    <div
-      role="img"
-      aria-label="Synthetic Onda identity artwork. Replace with the real project."
-      className="relative h-[clamp(190px,33vh,310px)] overflow-hidden bg-frame transition-transform duration-300 group-hover:-translate-y-1 max-[620px]:h-[clamp(145px,24vh,220px)] [@media(max-height:700px)_and_(min-width:621px)]:h-[31vh] [@media(max-height:700px)_and_(min-width:621px)]:min-h-[170px]"
-    >
-      <div
-        aria-hidden="true"
-        className="absolute left-[54%] top-[12%] aspect-square w-[29%] rounded-full bg-citron"
-      />
-      <span className="absolute left-[15px] top-[14px] z-10 text-[9px] font-semibold tracking-[0.08em] text-pine">
-        IDENTITY / 2025
-      </span>
-      <span className="absolute left-[13%] top-[32%] z-10 font-heading text-[clamp(38px,6vw,78px)] leading-none tracking-[-0.07em] text-pine">
-        onda
-        <span className="align-top font-sans text-[9px] tracking-normal">
-          ®
-        </span>
-      </span>
-      <div
-        aria-hidden="true"
-        className="absolute bottom-[-20%] left-[-10%] h-[53%] w-[150%] rotate-[-8deg] rounded-[50%_50%_0_0] bg-pine/35"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-[-38%] left-[-10%] h-[53%] w-[150%] rotate-[9deg] rounded-[50%_50%_0_0] bg-pine/80"
-      />
-    </div>
-  );
-}
+import { useState } from "react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  ExternalLink,
+  Images,
+  Play,
+} from "lucide-react";
+import type { Project } from "@/types/project";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
-function FieldnotesArtwork() {
-  return (
-    <div
-      role="img"
-      aria-label="Synthetic Fieldnotes digital experience artwork. Replace with the real project."
-      className="relative flex h-[clamp(190px,33vh,310px)] items-center justify-center overflow-hidden bg-citron/50 transition-transform duration-300 group-hover:-translate-y-1 max-[620px]:h-[clamp(145px,24vh,220px)] [@media(max-height:700px)_and_(min-width:621px)]:h-[31vh] [@media(max-height:700px)_and_(min-width:621px)]:min-h-[170px]"
-    >
-      <span className="absolute left-[7%] top-[7%] font-heading text-[clamp(13px,2vw,24px)] font-medium leading-[0.9] tracking-[0.03em] text-pine">
-        FIELD
-        <br />
-        NOTES
-      </span>
-      <span
-        aria-hidden="true"
-        className="absolute bottom-[-38%] right-[-14%] aspect-square w-[75%] rounded-full border border-pine/30"
-      />
-      <div className="relative z-[1] flex h-[79%] w-[43%] rotate-[4deg] flex-col justify-between bg-background p-[clamp(12px,2vw,24px)] shadow-[0_13px_28px_#20272026]">
-        <span className="text-[9px] font-semibold tracking-[0.06em] text-foreground/80">
-          VOL. 08 — SPRING
-        </span>
-        <span className="font-heading text-[clamp(18px,2.8vw,34px)] leading-[0.96] text-pine">
-          THE ART
-          <br />
-          OF NOTICING
-        </span>
-        <span className="font-heading text-[12px] font-medium italic text-foreground/85">
-          Take the long way.
-        </span>
-      </div>
-      <span
-        aria-hidden="true"
-        className="absolute bottom-[-19%] left-[-4%] aspect-square w-[60%] rounded-full border border-pine/30"
-      />
-    </div>
-  );
-}
+type ProjectCardProps = {
+  project: Project;
+  index?: number;
+  variant?: "default" | "featured";
+};
 
-export function ProjectCard({ project }: { project: Project }) {
-  return (
-    <a
-      href="#contact"
-      aria-label={`Project ${project.number}, ${project.name}, ${project.category}. Sample project; replace with a project link.`}
-      className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
-    >
-      {project.artwork === "onda" ? <OndaArtwork /> : <FieldnotesArtwork />}
-      <div className="flex items-center justify-between gap-3 px-px pt-3 text-[13px] font-semibold max-[620px]:pt-2 max-[620px]:text-[12px]">
-        <span className="font-medium">
-          <span className="mr-[5px] text-[11px] font-semibold text-pine">
-            {project.number} /
-          </span>
-          {project.name}
-          <ArrowUpRight
+type ProjectMediaItem =
+  | {
+      type: "image";
+      src: string;
+      alt: string;
+    }
+  | {
+      type: "video";
+      src: string;
+      poster?: string;
+      alt: string;
+    };
+
+function ProjectVisual({ project }: { project: Project }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const images = (project.images ?? []).filter(Boolean);
+
+  const media: ProjectMediaItem[] = [
+    ...images.map((src, index) => ({
+      type: "image" as const,
+      src,
+      alt: `${project.title} screenshot ${index + 1}`,
+    })),
+    ...(project.video
+      ? [
+          {
+            type: "video" as const,
+            src: project.video,
+            poster: images[0],
+            alt: `${project.title} project video`,
+          },
+        ]
+      : []),
+  ];
+
+  const thumbnails = images.slice(0, 4);
+  const currentMedia = media[activeIndex];
+
+  function moveGallery(direction: -1 | 1) {
+    setActiveIndex((current) => (current + direction + media.length) % media.length);
+  }
+
+  if (media.length === 0) {
+    const isCli = project.category.toLowerCase().includes("cli");
+
+    return (
+      <div
+        role="img"
+        aria-label={`${project.title}, ${project.category} project`}
+        className="relative grid aspect-video place-items-center overflow-hidden bg-frame/70"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-4 border border-dashed border-foreground/20 sm:inset-6"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-20 -right-12 size-52 rounded-full border border-pine/20"
+        />
+
+        <div className="relative flex max-w-[80%] flex-col items-center gap-3 text-center">
+          <Code2
             aria-hidden="true"
-            size={14}
-            className="ml-1 inline-block text-pine transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            size={26}
+            strokeWidth={1.5}
+            className={isCli ? "text-pine" : "text-pine/75"}
           />
-        </span>
-        <span className="text-[11px] font-medium text-foreground/80 max-[620px]:text-[10px]">
-          {project.category}
-        </span>
+          <span className="font-heading text-xl text-foreground/80 sm:text-2xl">
+            {project.title}
+          </span>
+          <span className="text-[10px] font-bold tracking-[0.12em] text-muted-text">
+            {project.category.toUpperCase()}
+          </span>
+        </div>
       </div>
-    </a>
+    );
+  }
+
+  return (
+    <Dialog
+      open={isOpen}
+      onOpenChange={(nextOpen) => {
+        setIsOpen(nextOpen);
+        if (nextOpen) setActiveIndex(0);
+      }}
+    >
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          aria-label={`Open project gallery for ${project.title}, ${media.length} ${
+            media.length === 1 ? "item" : "items"
+          }`}
+          className="group/media relative block aspect-video w-full overflow-hidden bg-frame text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+        >
+          {thumbnails.length > 0 ? (
+            <div
+              className={`grid h-full w-full gap-1 ${
+                thumbnails.length === 2
+                  ? "grid-cols-2"
+                  : "grid-cols-2 grid-rows-2"
+              }`}
+            >
+              {thumbnails.map((src, imageIndex) => {
+                const isOnlyImage = thumbnails.length === 1;
+                const firstOfThree =
+                  thumbnails.length === 3 && imageIndex === 0;
+                const isLastThumbnail = imageIndex === thumbnails.length - 1;
+
+                return (
+                  <div
+                    key={`${project._id}-thumbnail-${imageIndex}`}
+                    className={[
+                      "relative min-h-0 min-w-0 overflow-hidden",
+                      isOnlyImage ? "col-span-2 row-span-2" : "",
+                      firstOfThree ? "row-span-2" : "",
+                    ].join(" ")}
+                  >
+                    <img
+                      src={src}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover/media:scale-[1.035] motion-reduce:transition-none"
+                    />
+
+                    {isLastThumbnail && media.length > 1 && (
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-white/30 bg-background/95 px-2.5 py-1.5 text-[10px] font-bold text-foreground shadow-sm">
+                        {project.video && (
+                          <Play aria-hidden="true" size={11} />
+                        )}
+                        <Images aria-hidden="true" size={12} />
+                        VIEW {media.length} ITEMS
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="relative grid h-full place-items-center overflow-hidden bg-pine text-background">
+              <div
+                aria-hidden="true"
+                className="absolute inset-5 border border-background/25"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -right-12 -top-20 size-64 rounded-full border border-citron/35"
+              />
+              <span className="relative grid size-14 place-items-center rounded-full border border-citron/55 bg-background/10">
+                <Play
+                  aria-hidden="true"
+                  size={20}
+                  fill="currentColor"
+                  className="translate-x-0.5"
+                />
+              </span>
+              <span className="absolute bottom-5 text-[10px] font-bold tracking-[0.16em]">
+                PLAY PROJECT VIDEO
+              </span>
+            </div>
+          )}
+
+          {media.length === 1 && (
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-white/30 bg-background/95 px-2.5 py-1.5 text-[10px] font-bold text-foreground shadow-sm">
+              {currentMedia?.type === "video" ? (
+                <Play aria-hidden="true" size={11} />
+              ) : (
+                <Images aria-hidden="true" size={12} />
+              )}
+              VIEW {currentMedia?.type === "video" ? "VIDEO" : "IMAGE"}
+            </span>
+          )}
+        </button>
+      </DialogTrigger>
+
+      <DialogContent className="flex h-dvh w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 bg-background p-0 shadow-2xl sm:h-[94dvh] sm:w-[96vw] sm:max-w-[1600px] sm:rounded-xl sm:border">
+        <header className="relative z-10 flex min-h-[68px] shrink-0 items-center justify-between gap-4 border-b border-border bg-background px-4 py-3 pr-16 sm:min-h-[76px] sm:px-7 sm:pr-20">
+          <div className="min-w-0">
+            <DialogTitle className="truncate font-heading text-lg sm:text-2xl">
+              {project.title}
+            </DialogTitle>
+            <DialogDescription className="mt-1 text-xs text-muted-text sm:text-sm">
+              {currentMedia?.type === "video"
+                ? "Project video"
+                : currentMedia?.alt}
+            </DialogDescription>
+          </div>
+
+          <span className="shrink-0 font-mono text-xs text-muted-text sm:text-sm">
+            {String(activeIndex + 1).padStart(2, "0")} /{" "}
+            {String(media.length).padStart(2, "0")}
+          </span>
+        </header>
+
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-frame/70 p-2 sm:p-6">
+          {currentMedia?.type === "video" ? (
+            <video
+              key={currentMedia.src}
+              className="h-full max-h-full w-full bg-black object-contain"
+              controls
+              playsInline
+              preload="metadata"
+              poster={currentMedia.poster}
+              aria-label={currentMedia.alt}
+            >
+              <source src={currentMedia.src} />
+              Your browser does not support video playback.
+            </video>
+          ) : currentMedia ? (
+            <img
+              key={currentMedia.src}
+              src={currentMedia.src}
+              alt={currentMedia.alt}
+              className="h-full max-h-full w-full object-contain"
+            />
+          ) : null}
+
+          {media.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => moveGallery(-1)}
+                aria-label="Previous project media"
+                className="absolute left-3 grid size-11 place-items-center border border-border bg-background/95 text-foreground shadow-md transition-colors hover:bg-citron focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine sm:left-6 sm:size-12"
+              >
+                <ChevronLeft aria-hidden="true" size={22} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => moveGallery(1)}
+                aria-label="Next project media"
+                className="absolute right-3 grid size-11 place-items-center border border-border bg-background/95 text-foreground shadow-md transition-colors hover:bg-citron focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine sm:right-6 sm:size-12"
+              >
+                <ChevronRight aria-hidden="true" size={22} />
+              </button>
+            </>
+          )}
+        </div>
+
+        {media.length > 1 && (
+          <div className="flex max-h-[88px] shrink-0 snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scrollbar-none border-t border-border bg-background p-3 sm:px-5">
+            {media.map((item, mediaIndex) => (
+              <button
+                key={`${item.type}-${item.src}`}
+                type="button"
+                onClick={() => setActiveIndex(mediaIndex)}
+                aria-label={`Show ${item.type} ${mediaIndex + 1} of ${media.length}`}
+                aria-current={activeIndex === mediaIndex ? "true" : undefined}
+           className={`relative h-14 w-20 shrink-0 snap-start overflow-hidden border-2 bg-frame sm:h-16 sm:w-24 ${
+  activeIndex === mediaIndex
+    ? "border-pine"
+    : "border-transparent opacity-65 hover:opacity-100"
+}`}
+              >
+                {item.type === "image" ? (
+                  <img
+                    src={item.src}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                ) : item.poster ? (
+                  <>
+                    <img
+                      src={item.poster}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute inset-0 grid place-items-center bg-foreground/25 text-white">
+                      <Play
+                        aria-hidden="true"
+                        size={15}
+                        fill="currentColor"
+                      />
+                    </span>
+                  </>
+                ) : (
+                  <span className="grid h-full place-items-center bg-pine text-background">
+                    <Play
+                      aria-hidden="true"
+                      size={15}
+                      fill="currentColor"
+                    />
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function ProjectCard({
+  project,
+  index = 0,
+  variant = "default",
+}: ProjectCardProps) {
+  const isFeatured = variant === "featured";
+  const technologies = project.technologies ?? [];
+  const maxTechnologies = isFeatured ? 8 : 5;
+  const visibleTechnologies = technologies.slice(0, maxTechnologies);
+  const remainingTechnologies = technologies.length - visibleTechnologies.length;
+
+  return (
+    <article
+      className={`group min-w-0 border border-border/70 bg-background/60 p-3 transition-[border-color,background-color,box-shadow] duration-300 hover:border-pine/40 hover:bg-background/90 hover:shadow-[0_18px_50px_rgba(32,39,32,0.07)] sm:p-4 ${
+        isFeatured ? "lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6" : ""
+      }`}
+    >
+      <div className={isFeatured ? "lg:flex lg:items-center" : ""}>
+        <ProjectVisual project={project} />
+      </div>
+
+      <div
+        className={
+          isFeatured ? "lg:flex lg:flex-col lg:justify-center lg:py-3" : ""
+        }
+      >
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {project.featured && (
+            <span className="bg-citron/55 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-pine">
+              Featured
+            </span>
+          )}
+
+          {project.category && (
+            <span className="border border-border px-2.5 py-1 text-[10px] font-semibold text-foreground/75">
+              {project.category}
+            </span>
+          )}
+
+          {project.status && (
+            <span className="text-[11px] font-medium capitalize text-muted-text">
+              {project.status.replace("-", " ")}
+            </span>
+          )}
+
+          <span className="ml-auto font-mono text-[10px] text-muted-text">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+
+        <h3
+          className={`mb-0 mt-3 font-heading leading-tight tracking-[-0.02em] ${
+            isFeatured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
+          }`}
+        >
+          {project.title}
+        </h3>
+
+        <p
+          className={`mb-0 mt-2 text-sm leading-[1.75] text-foreground/75 ${
+            isFeatured ? "" : "line-clamp-3"
+          }`}
+        >
+          {project.description}
+        </p>
+
+        {technologies.length > 0 && (
+          <ul
+            aria-label={`${project.title} technologies`}
+            className="m-0 mt-4 flex list-none flex-wrap gap-1.5 p-0"
+          >
+            {visibleTechnologies.map((technology) => (
+              <li
+                key={`${project._id}-${technology}`}
+                className="border border-border/80 bg-background/70 px-2 py-1.5 text-[11px] font-medium text-foreground/75"
+              >
+                {technology}
+              </li>
+            ))}
+
+            {remainingTechnologies > 0 && (
+              <li className="px-1 py-1.5 text-[11px] font-semibold text-muted-text">
+                +{remainingTechnologies} more
+              </li>
+            )}
+          </ul>
+        )}
+
+        {project.tags && project.tags.length > 0 && (
+          <p className="mb-0 mt-3 text-xs text-muted-text">
+            {project.tags.slice(0, 4).join(" · ")}
+          </p>
+        )}
+
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-border/70 pt-4">
+          {project.liveLink && (
+            <a
+              href={project.liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-pine transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
+            >
+              Live demo
+              <ArrowUpRight aria-hidden="true" size={14} />
+            </a>
+          )}
+
+          {project.githubLink && (
+            <a
+              href={project.githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-foreground/70 transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
+            >
+              Source code
+              <ExternalLink aria-hidden="true" size={13} />
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

@@ -1,17 +1,18 @@
 import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/data/projects";
 
-const links = [
+const getLinks = (projectCount: number) => [
   {
     href: "#work",
     label: "Work",
-    count: String(projects.length).padStart(2, "0"),
+    count: String(projectCount).padStart(2, "0"),
   },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Let’s talk", contact: true },
 ];
 
-export function PortfolioHeader() {
+export function PortfolioHeader({ projectCount }: { projectCount: number }) {
+  const links = getLinks(projectCount);
+
   return (
     <header className="relative z-10 grid h-[78px] grid-cols-[1fr_1fr_1fr] items-center border-b border-border bg-background px-[clamp(22px,4.2vw,68px)] max-[900px]:grid-cols-[1fr_auto] max-[620px]:h-[62px] max-[620px]:grid-cols-[auto_1fr] max-[620px]:px-[17px]">
       <a
@@ -47,7 +48,7 @@ export function PortfolioHeader() {
                 data-nav={link.href.slice(1)}
                 aria-label={
                   link.count
-                    ? `${link.label}, ${link.count} sample projects`
+                    ? `${link.label}, ${link.count} projects`
                     : undefined
                 }
                 className={`inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine aria-[current=location]:text-pine ${

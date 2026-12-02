@@ -16,7 +16,7 @@ const dmSerifDisplay = DM_Serif_Display({
 export const metadata: Metadata = {
   title: "Samuel Oluwasegun — Portfolio",
   description:
-    "A portfolio for Samuel Oluwasegun with sample projects and placeholder contact details.",
+    "A portfolio for Samuel Oluwasegun featuring selected projects and contact details.",
 };
 
 export const viewport: Viewport = {

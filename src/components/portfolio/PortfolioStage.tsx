@@ -1,12 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { Project } from "@/types/project";
 import { AboutSection } from "./AboutSection";
 import { ContactSection } from "./ContactSection";
 import { HeroSection } from "./HeroSection";
 import { WorkSection } from "./WorkSection";
 
-export function PortfolioStage() {
+export function PortfolioStage({
+  projects,
+  projectsLoadError,
+  projectsLoading = false,
+}: {
+  projects: Project[];
+  projectsLoadError: boolean;
+  projectsLoading?: boolean;
+}) {
   const stageRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -98,7 +107,11 @@ export function PortfolioStage() {
     >
       <HeroSection />
       <AboutSection />
-      <WorkSection />
+      <WorkSection
+        projects={projects}
+        projectsLoadError={projectsLoadError}
+        projectsLoading={projectsLoading}
+      />
       <ContactSection />
     </main>
   );
