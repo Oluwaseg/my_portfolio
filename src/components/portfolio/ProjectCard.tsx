@@ -9,16 +9,17 @@ import {
   ExternalLink,
   Images,
   Play,
+  X,
 } from "lucide-react";
 import type { Project } from "@/types/project";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-
 type ProjectCardProps = {
   project: Project;
   index?: number;
@@ -197,8 +198,8 @@ function ProjectVisual({ project }: { project: Project }) {
         )}
       </DialogTrigger>
 
-      <DialogContent className="flex h-dvh w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 bg-background p-0 shadow-2xl sm:h-[94dvh] sm:w-[96vw] sm:max-w-[1600px] sm:rounded-xl sm:border">
-        <header className="relative z-10 flex min-h-[68px] shrink-0 items-center justify-between gap-4 border-b border-border bg-background px-4 py-3 pr-16 sm:min-h-[76px] sm:px-7 sm:pr-20">
+     <DialogContent className="flex h-dvh w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 bg-background p-0 shadow-2xl [&>button:last-child]:hidden sm:h-[94dvh] sm:w-[96vw] sm:max-w-[1600px] sm:rounded-xl sm:border">
+        <header className="relative z-10 flex min-h-[68px] shrink-0 items-center justify-between gap-4 border-b border-border bg-background px-4 py-3 sm:min-h-[76px] sm:px-7">
           <div className="min-w-0">
             <DialogTitle className="truncate font-heading text-lg sm:text-2xl">
               {project.title}
@@ -210,10 +211,20 @@ function ProjectVisual({ project }: { project: Project }) {
             </DialogDescription>
           </div>
 
-          <span className="shrink-0 font-mono text-xs text-muted-text sm:text-sm">
-            {String(activeIndex + 1).padStart(2, "0")} /{" "}
-            {String(media.length).padStart(2, "0")}
-          </span>
+          <div className="ml-auto flex shrink-0 items-center gap-3">
+            <span className="font-mono text-xs text-muted-text sm:text-sm">
+              {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {String(media.length).padStart(2, "0")}
+            </span>
+
+            <DialogClose
+              type="button"
+              aria-label="Close project gallery"
+              className="grid size-10 shrink-0 place-items-center border border-border bg-background text-foreground transition-colors hover:bg-frame focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine sm:hidden"
+            >
+              <X aria-hidden="true" size={18} />
+            </DialogClose>
+          </div>
         </header>
 
         <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-frame/70 p-2 sm:p-6">

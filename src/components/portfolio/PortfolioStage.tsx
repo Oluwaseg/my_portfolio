@@ -25,6 +25,26 @@ export function PortfolioStage({
     const panels = stage.querySelectorAll<HTMLElement>("[data-section]");
     const navLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav]");
 
+    const updateCurrentSection = () => {
+      const activationPoint =
+        stage.getBoundingClientRect().top + stage.clientHeight / 2;
+      const activePanel = Array.from(panels).find((panel) => {
+        const bounds = panel.getBoundingClientRect();
+        return bounds.top <= activationPoint && bounds.bottom > activationPoint;
+      });
+      const currentSection = activePanel?.dataset.section;
+
+      if (!currentSection) return;
+
+      for (const link of navLinks) {
+        if (link.dataset.nav === currentSection) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -33,21 +53,11 @@ export function PortfolioStage({
           }
 
           entry.target.dataset.revealed = "true";
-          const currentSection = entry.target.dataset.section;
-          if (!currentSection) continue;
-
-          for (const link of navLinks) {
-            if (link.dataset.nav === currentSection) {
-              link.setAttribute("aria-current", "location");
-            } else {
-              link.removeAttribute("aria-current");
-            }
-          }
         }
       },
       {
         root: stage,
-        threshold: 0.56,
+        threshold: 0,
       },
     );
 
@@ -61,6 +71,9 @@ export function PortfolioStage({
       panel.dataset.revealed = initiallyVisible ? "true" : "false";
       observer.observe(panel);
     });
+
+    stage.addEventListener("scroll", updateCurrentSection, { passive: true });
+    updateCurrentSection();
 
     const internalLinks =
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]');
@@ -86,6 +99,7 @@ export function PortfolioStage({
 
     return () => {
       observer.disconnect();
+      stage.removeEventListener("scroll", updateCurrentSection);
       panels.forEach((panel) => {
         delete panel.dataset.revealed;
       });
