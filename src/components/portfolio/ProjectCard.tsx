@@ -10,7 +10,7 @@ import {
   Play,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import {
   Dialog,
   DialogClose,
@@ -330,6 +330,7 @@ export function ProjectCard({
   index = 0,
   variant = "default",
 }: ProjectCardProps) {
+  const cardRef = useRef<HTMLElement>(null);
   const isFeatured = variant === "featured";
   const technologies = project.technologies ?? [];
   const maxTechnologies = isFeatured ? 8 : 5;
@@ -337,14 +338,50 @@ export function ProjectCard({
   const remainingTechnologies =
     technologies.length - visibleTechnologies.length;
 
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    const card = cardRef.current;
+    if (!card) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const rotateY = (x - 0.5) * 4.5;
+    const rotateX = (0.5 - y) * 4.5;
+    card.style.setProperty("--card-tilt-x", `${rotateY.toFixed(2)}deg`);
+    card.style.setProperty("--card-tilt-y", `${rotateX.toFixed(2)}deg`);
+    card.style.setProperty("--card-glow-x", `${(x * 100).toFixed(2)}%`);
+    card.style.setProperty("--card-glow-y", `${(y * 100).toFixed(2)}%`);
+  };
+
+  const handlePointerLeave = () => {
+    const card = cardRef.current;
+    if (!card) return;
+    card.style.setProperty("--card-tilt-x", "0deg");
+    card.style.setProperty("--card-tilt-y", "0deg");
+    card.style.setProperty("--card-glow-x", "50%");
+    card.style.setProperty("--card-glow-y", "35%");
+  };
+
   return (
     <article
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       data-animate
-      style={{ ["--reveal-delay" as string]: `${Math.min(index, 6) * 90}ms` }}
-      className={`group min-w-0 border border-border/70 bg-background/60 p-3 transition-[transform,border-color,background-color,box-shadow,opacity] duration-500 hover:-translate-y-1 hover:border-pine/40 hover:bg-background/90 hover:shadow-[0_20px_55px_rgba(32,39,32,0.08)] sm:p-4 ${
+      style={{
+        ["--reveal-delay" as string]: `${Math.min(index, 6) * 90}ms`,
+        ["--card-tilt-x" as string]: "0deg",
+        ["--card-tilt-y" as string]: "0deg",
+        ["--card-glow-x" as string]: "50%",
+        ["--card-glow-y" as string]: "35%",
+      }}
+      className={`project-3d-card group min-w-0 border border-border/70 bg-background/60 p-3 transition-[transform,border-color,background-color,box-shadow,opacity] duration-500 hover:border-pine/40 hover:bg-background/90 hover:shadow-[0_22px_60px_rgba(32,39,32,0.1)] sm:p-4 ${
         isFeatured ? "lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6" : ""
       }`}
     >
+      <span aria-hidden="true" className="project-3d-glow" />
       <div className={isFeatured ? "lg:flex lg:items-center" : ""}>
         <ProjectVisual project={project} />
       </div>

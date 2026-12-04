@@ -283,6 +283,74 @@
   transform: translateZ(72px);
 }
 
+.hero-orbit {
+  animation: orbit-spin 18s linear infinite;
+}
+
+.hero-orbit-reverse {
+  animation-direction: reverse;
+  animation-duration: 14s;
+}
+
+.hero-orbit-slow {
+  animation: orbit-spin 26s linear infinite;
+}
+
+.hero-perspective-grid {
+  transform: perspective(900px) rotateX(72deg);
+  transform-origin: center;
+  background-image:
+    linear-gradient(to right, rgba(63, 98, 74, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(63, 98, 74, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
+  opacity: 0.6;
+}
+
+.hero-float-badge {
+  transform: translateZ(95px);
+}
+
+.project-3d-card {
+  position: relative;
+  transform: perspective(1200px) rotateX(var(--card-tilt-y, 0deg))
+    rotateY(var(--card-tilt-x, 0deg)) translateY(0);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-3d-card:hover {
+  transform: perspective(1200px) rotateX(var(--card-tilt-y, 0deg))
+    rotateY(var(--card-tilt-x, 0deg)) translateY(-4px);
+}
+
+.project-3d-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    280px circle at var(--card-glow-x, 50%) var(--card-glow-y, 35%),
+    rgba(212, 230, 162, 0.28),
+    rgba(212, 230, 162, 0.06) 35%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.project-3d-card:hover .project-3d-glow {
+  opacity: 1;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 [data-reveal-ready="true"] [data-revealed="false"] [data-animate] {
   opacity: 0;
   transform: translateY(18px);
@@ -328,12 +396,23 @@
   .hero-typewriter-caret,
   .scroll-nudge,
   .float-soft,
-  .pulse-dot {
+  .pulse-dot,
+  .hero-orbit,
+  .hero-orbit-reverse,
+  .hero-orbit-slow {
     animation: none;
   }
 
-  [data-reveal-ready="true"] [data-revealed="false"] [data-animate] {
+  [data-reveal-ready="true"] [data-revealed="false"] [data-animate],
+  [data-reveal-ready="true"] [data-revealed="false"] [data-animate="line"] {
     opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-3d-card,
+  .hero-layer-card,
+  .project-3d-card {
     transform: none;
     transition: none;
   }

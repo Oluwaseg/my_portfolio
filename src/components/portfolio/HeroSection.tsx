@@ -220,12 +220,19 @@ export function HeroSection() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-6 -top-6 hidden h-28 w-28 border border-pine/15 md:block"
-          style={{ transform: "translateZ(-40px) rotate(8deg)" }}
+          className="pointer-events-none absolute -right-10 -top-8 hidden h-32 w-32 md:block"
+        >
+          <div className="hero-orbit absolute inset-0 rounded-full border border-pine/15" />
+          <div className="hero-orbit hero-orbit-reverse absolute inset-4 rounded-full border border-dashed border-foreground/10" />
+          <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 rounded-full bg-citron shadow-[0_0_0_5px_rgba(212,230,162,0.22)]" />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-8 -left-8 hidden h-24 w-24 rounded-full border border-citron/70 bg-citron/15 md:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-5 -left-5 hidden h-20 w-20 rounded-full border border-citron/70 bg-citron/20 md:block"
+          className="hero-perspective-grid pointer-events-none absolute -bottom-10 left-6 right-6 hidden h-28 md:block"
         />
 
         <div
@@ -241,6 +248,15 @@ export function HeroSection() {
           }}
         >
           <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-12 top-14 hidden h-28 w-28 md:block"
+          >
+            <div className="hero-orbit-slow absolute inset-0 rounded-full border border-pine/10" />
+            <div className="absolute inset-[22px] rounded-full border border-foreground/10 bg-background/35 backdrop-blur-[1px]" />
+            <div className="absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pine/60" />
+          </div>
+
+          <div
             role="img"
             aria-label="An illustrative diagram showing the layers of a web product: interface, application, and data"
             className="hero-3d-card relative bg-frame p-4 sm:p-6"
@@ -252,6 +268,16 @@ export function HeroSection() {
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-6 top-6 h-px bg-gradient-to-r from-transparent via-pine/25 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-4 top-10 hidden h-24 w-24 border border-pine/10 bg-background/15 md:block"
+              style={{ transform: "translateZ(72px)" }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-2 bottom-20 hidden h-16 w-16 border border-citron/60 bg-citron/10 md:block"
+              style={{ transform: "translateZ(90px) rotate(10deg)" }}
             />
 
             <div className="relative">
@@ -360,18 +386,31 @@ export function HeroSection() {
               </p>
             </div>
           </div>
-        </div>
 
-        <div
-          aria-hidden="true"
-          className="float-soft pointer-events-none absolute -right-2 top-10 hidden border border-border bg-background/90 px-3 py-2 shadow-[0_10px_24px_rgba(32,39,32,0.08)] md:block"
-        >
-          <p className="font-mono text-[8px] tracking-[0.12em] text-foreground/45">
-            STACK
-          </p>
-          <p className="mt-1 text-[10px] font-semibold text-pine">
-            UI + API + DATA
-          </p>
+          <div
+            aria-hidden="true"
+            className="hero-float-badge pointer-events-none absolute -right-4 top-8 hidden border border-border bg-background/92 px-3 py-2 shadow-[0_14px_30px_rgba(32,39,32,0.1)] md:block"
+          >
+            <p className="font-mono text-[8px] tracking-[0.12em] text-foreground/45">
+              STACK
+            </p>
+            <p className="mt-1 text-[10px] font-semibold text-pine">
+              UI + API + DATA
+            </p>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="float-soft pointer-events-none absolute -left-2 bottom-8 hidden border border-border bg-background/92 px-3 py-2 shadow-[0_10px_24px_rgba(32,39,32,0.08)] md:block"
+            style={{ animationDelay: "700ms" }}
+          >
+            <p className="font-mono text-[8px] tracking-[0.12em] text-foreground/45">
+              DELIVERY
+            </p>
+            <p className="mt-1 text-[10px] font-semibold text-foreground/75">
+              Design → Ship
+            </p>
+          </div>
         </div>
       </div>
 
