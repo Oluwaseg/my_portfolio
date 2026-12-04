@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -11,7 +10,7 @@ import {
   Play,
   X,
 } from "lucide-react";
-import type { Project } from "@/types/project";
+import { useState } from "react";
 import {
   Dialog,
   DialogClose,
@@ -20,6 +19,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import type { Project } from "@/types/project";
+
 type ProjectCardProps = {
   project: Project;
   index?: number;
@@ -67,7 +68,9 @@ function ProjectVisual({ project }: { project: Project }) {
   const currentMedia = media[activeIndex];
 
   function moveGallery(direction: -1 | 1) {
-    setActiveIndex((current) => (current + direction + media.length) % media.length);
+    setActiveIndex(
+      (current) => (current + direction + media.length) % media.length,
+    );
   }
 
   if (media.length === 0) {
@@ -121,6 +124,10 @@ function ProjectVisual({ project }: { project: Project }) {
         }`}
         className="group/media relative block aspect-video w-full overflow-hidden bg-frame text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
       >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(to_top,rgba(32,39,32,0.18),transparent_45%)] opacity-0 transition-opacity duration-300 group-hover/media:opacity-100"
+        />
         {thumbnails.length > 0 ? (
           <div
             className={`grid h-full w-full gap-1 ${
@@ -131,8 +138,7 @@ function ProjectVisual({ project }: { project: Project }) {
           >
             {thumbnails.map((src, imageIndex) => {
               const isOnlyImage = thumbnails.length === 1;
-              const firstOfThree =
-                thumbnails.length === 3 && imageIndex === 0;
+              const firstOfThree = thumbnails.length === 3 && imageIndex === 0;
               const isLastThumbnail = imageIndex === thumbnails.length - 1;
 
               return (
@@ -198,7 +204,7 @@ function ProjectVisual({ project }: { project: Project }) {
         )}
       </DialogTrigger>
 
-     <DialogContent className="flex h-dvh w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 bg-background p-0 shadow-2xl [&>button:last-child]:hidden sm:h-[94dvh] sm:w-[96vw] sm:max-w-[1600px] sm:rounded-xl sm:border">
+      <DialogContent className="flex h-dvh w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 bg-background p-0 shadow-2xl [&>button:last-child]:hidden sm:h-[94dvh] sm:w-[96vw] sm:max-w-[1600px] sm:rounded-xl sm:border">
         <header className="relative z-10 flex min-h-[68px] shrink-0 items-center justify-between gap-4 border-b border-border bg-background px-4 py-3 sm:min-h-[76px] sm:px-7">
           <div className="min-w-0">
             <DialogTitle className="truncate font-heading text-lg sm:text-2xl">
@@ -282,11 +288,11 @@ function ProjectVisual({ project }: { project: Project }) {
                 onClick={() => setActiveIndex(mediaIndex)}
                 aria-label={`Show ${item.type} ${mediaIndex + 1} of ${media.length}`}
                 aria-current={activeIndex === mediaIndex ? "true" : undefined}
-           className={`relative h-14 w-20 shrink-0 snap-start overflow-hidden border-2 bg-frame sm:h-16 sm:w-24 ${
-  activeIndex === mediaIndex
-    ? "border-pine"
-    : "border-transparent opacity-65 hover:opacity-100"
-}`}
+                className={`relative h-14 w-20 shrink-0 snap-start overflow-hidden border-2 bg-frame sm:h-16 sm:w-24 ${
+                  activeIndex === mediaIndex
+                    ? "border-pine"
+                    : "border-transparent opacity-65 hover:opacity-100"
+                }`}
               >
                 {item.type === "image" ? (
                   <img
@@ -302,20 +308,12 @@ function ProjectVisual({ project }: { project: Project }) {
                       className="h-full w-full object-cover"
                     />
                     <span className="absolute inset-0 grid place-items-center bg-foreground/25 text-white">
-                      <Play
-                        aria-hidden="true"
-                        size={15}
-                        fill="currentColor"
-                      />
+                      <Play aria-hidden="true" size={15} fill="currentColor" />
                     </span>
                   </>
                 ) : (
                   <span className="grid h-full place-items-center bg-pine text-background">
-                    <Play
-                      aria-hidden="true"
-                      size={15}
-                      fill="currentColor"
-                    />
+                    <Play aria-hidden="true" size={15} fill="currentColor" />
                   </span>
                 )}
               </button>
@@ -336,11 +334,14 @@ export function ProjectCard({
   const technologies = project.technologies ?? [];
   const maxTechnologies = isFeatured ? 8 : 5;
   const visibleTechnologies = technologies.slice(0, maxTechnologies);
-  const remainingTechnologies = technologies.length - visibleTechnologies.length;
+  const remainingTechnologies =
+    technologies.length - visibleTechnologies.length;
 
   return (
     <article
-      className={`group min-w-0 border border-border/70 bg-background/60 p-3 transition-[border-color,background-color,box-shadow] duration-300 hover:border-pine/40 hover:bg-background/90 hover:shadow-[0_18px_50px_rgba(32,39,32,0.07)] sm:p-4 ${
+      data-animate
+      style={{ ["--reveal-delay" as string]: `${Math.min(index, 6) * 90}ms` }}
+      className={`group min-w-0 border border-border/70 bg-background/60 p-3 transition-[transform,border-color,background-color,box-shadow,opacity] duration-500 hover:-translate-y-1 hover:border-pine/40 hover:bg-background/90 hover:shadow-[0_20px_55px_rgba(32,39,32,0.08)] sm:p-4 ${
         isFeatured ? "lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-6" : ""
       }`}
     >

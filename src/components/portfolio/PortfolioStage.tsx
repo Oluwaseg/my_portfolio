@@ -22,6 +22,8 @@ export function PortfolioStage({
     const stage = stageRef.current;
     if (!stage) return;
 
+    stage.dataset.revealReady = "true";
+
     const panels = stage.querySelectorAll<HTMLElement>("[data-section]");
     const navLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav]");
 
@@ -45,6 +47,18 @@ export function PortfolioStage({
       }
     };
 
+    const revealPanel = (panel: HTMLElement) => {
+      if (panel.dataset.revealed === "true") return;
+      panel.dataset.revealed = "true";
+
+      const items = panel.querySelectorAll<HTMLElement>("[data-animate]");
+      items.forEach((item, index) => {
+        if (!item.style.getPropertyValue("--reveal-delay")) {
+          item.style.setProperty("--reveal-delay", `${index * 70}ms`);
+        }
+      });
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -52,12 +66,12 @@ export function PortfolioStage({
             continue;
           }
 
-          entry.target.dataset.revealed = "true";
+          revealPanel(entry.target);
         }
       },
       {
         root: stage,
-        threshold: 0,
+        threshold: 0.18,
       },
     );
 
@@ -68,8 +82,12 @@ export function PortfolioStage({
         panelBounds.top < stageBounds.bottom &&
         panelBounds.bottom > stageBounds.top;
 
-      panel.dataset.revealed = initiallyVisible ? "true" : "false";
-      observer.observe(panel);
+      panel.dataset.revealed = "false";
+      if (initiallyVisible) {
+        revealPanel(panel);
+      } else {
+        observer.observe(panel);
+      }
     });
 
     stage.addEventListener("scroll", updateCurrentSection, { passive: true });

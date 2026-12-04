@@ -1,17 +1,12 @@
 import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Mail,
-  Phone,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { SectionIndex } from "./SectionIndex";
-import {
   faGithub,
   faLinkedin,
   faXTwitter,
 } from "@fortawesome/free-brands-svg-icons";
-import { BrandMark, type BrandIcon } from "./BrandMark";
+import type { LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Mail, Phone } from "lucide-react";
+import { type BrandIcon, BrandMark } from "./BrandMark";
+import { SectionIndex } from "./SectionIndex";
 
 type ContactLink = {
   label: string;
@@ -86,13 +81,17 @@ export function ContactSection() {
 
       <div className="relative mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
         <div>
-          <p className="mb-6 flex items-center gap-3 text-[10px] font-bold tracking-[0.16em] text-muted-text">
-            <span className="h-px w-6 bg-pine" />
+          <p
+            data-animate
+            className="mb-6 flex items-center gap-3 text-[10px] font-bold tracking-[0.16em] text-muted-text"
+          >
+            <span data-animate="line" className="h-px w-6 bg-pine" />
             CONTACT / SAY HELLO
           </p>
 
           <h2
             id="contact-title"
+            data-animate
             className="mb-6 max-w-3xl font-heading text-[clamp(52px,8vw,108px)] leading-[0.94] tracking-[-0.045em]"
           >
             Have a good
@@ -102,14 +101,18 @@ export function ContactSection() {
             <em className="font-normal text-pine">talk about it.</em>
           </h2>
 
-          <p className="mb-8 max-w-xl text-[15px] leading-[1.8] text-foreground/75 sm:text-base">
+          <p
+            data-animate
+            className="mb-8 max-w-xl text-[15px] leading-[1.8] text-foreground/75 sm:text-base"
+          >
             Have a project, an idea, or a technical challenge? Send me a note.
             I’d be glad to hear what you’re building.
           </p>
 
           <a
             href="mailto:oluwasegunsam56@gmail.com"
-            className="group inline-flex min-h-14 items-center justify-between gap-8 border border-pine bg-pine px-5 py-3 text-background transition-colors hover:bg-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine sm:min-w-[min(100%,400px)] sm:px-6"
+            data-animate
+            className="group inline-flex min-h-14 items-center justify-between gap-8 border border-pine bg-pine px-5 py-3 text-background transition-all duration-300 hover:-translate-y-0.5 hover:bg-foreground hover:shadow-[0_16px_34px_rgba(32,39,32,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine sm:min-w-[min(100%,400px)] sm:px-6"
           >
             <span className="flex min-w-0 items-center gap-3">
               <Mail aria-hidden="true" size={18} className="shrink-0" />
@@ -121,16 +124,20 @@ export function ContactSection() {
             <ArrowUpRight
               aria-hidden="true"
               size={18}
-              className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </a>
 
-          <p className="mb-0 mt-3 text-xs text-muted-text">
+          <p data-animate className="mb-0 mt-3 text-xs text-muted-text">
             Email is the best way to reach me.
           </p>
         </div>
 
-        <aside className="relative border border-border/80 bg-background/80 p-5 shadow-[0_20px_60px_rgba(32,39,32,0.06)] sm:p-7">
+        <aside
+          data-animate
+          style={{ ["--reveal-delay" as string]: "140ms" }}
+          className="relative border border-border/80 bg-background/80 p-5 shadow-[0_20px_60px_rgba(32,39,32,0.06)] sm:p-7"
+        >
           <div className="mb-6 flex items-start justify-between gap-4 border-b border-border/80 pb-5">
             <div>
               <p className="mb-2 text-[10px] font-bold tracking-[0.14em] text-muted-text">
@@ -159,9 +166,9 @@ export function ContactSection() {
                           rel: "noopener noreferrer",
                         }
                       : {})}
-                    className="group flex items-center gap-4 border-b border-border/70 py-4 transition-colors last:border-b-0 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+                    className="group flex items-center gap-4 border-b border-border/70 py-4 transition-all duration-300 last:border-b-0 hover:translate-x-1 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
                   >
-                    <span className="grid size-11 shrink-0 place-items-center border border-border bg-background text-pine transition-colors group-hover:border-pine/40 group-hover:bg-citron/25">
+                    <span className="grid size-11 shrink-0 place-items-center border border-border bg-background text-pine transition-all duration-300 group-hover:border-pine/40 group-hover:bg-citron/25 group-hover:shadow-[0_8px_18px_rgba(32,39,32,0.05)]">
                       <ContactIcon link={link} />
                     </span>
 
@@ -181,7 +188,7 @@ export function ContactSection() {
                     <ArrowUpRight
                       aria-hidden="true"
                       size={15}
-                      className="shrink-0 text-pine transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="shrink-0 text-pine transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </a>
                 </li>

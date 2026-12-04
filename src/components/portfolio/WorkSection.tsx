@@ -49,37 +49,41 @@ export function WorkSection({
       <div className="mx-auto w-full max-w-6xl">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-border/70 pb-5 md:mb-10 md:pb-6">
           <div>
-            <p className="mb-3 flex items-center gap-3 text-[10px] font-bold tracking-[0.16em] text-muted-text">
-              <span className="h-px w-6 bg-pine" />
+            <p
+              data-animate
+              className="mb-3 flex items-center gap-3 text-[10px] font-bold tracking-[0.16em] text-muted-text"
+            >
+              <span data-animate="line" className="h-px w-6 bg-pine" />
               WORK / BUILT &amp; SHIPPED
             </p>
 
             <h2
               id="work-title"
+              data-animate
               className="m-0 font-heading text-[clamp(43px,6vw,78px)] leading-[0.98] tracking-[-0.04em]"
             >
               Selected <em className="font-normal text-pine">work.</em>
             </h2>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div data-animate className="flex items-center gap-4">
             <p className="mb-1 hidden max-w-56 text-sm leading-relaxed text-muted-text md:block">
               A selection of projects built across the stack.
             </p>
 
-            <div
-              className="grid h-12 min-w-14 place-items-center border border-border bg-background px-3 font-mono text-sm text-pine"
-              aria-label={
-                projectsLoading && projects.length === 0
+            <div className="grid h-12 min-w-14 place-items-center border border-border bg-background px-3 font-mono text-sm text-pine transition-colors duration-300 hover:border-pine/35">
+              <span className="sr-only">
+                {projectsLoading && projects.length === 0
                   ? "Loading projects"
                   : `${projects.length} ${
                       projects.length === 1 ? "project" : "projects"
-                    }`
-              }
-            >
-              {projectsLoading && projects.length === 0
-                ? "…"
-                : String(projects.length).padStart(2, "0")}
+                    }`}
+              </span>
+              <span aria-hidden="true">
+                {projectsLoading && projects.length === 0
+                  ? "…"
+                  : String(projects.length).padStart(2, "0")}
+              </span>
             </div>
           </div>
         </header>
@@ -87,13 +91,10 @@ export function WorkSection({
         {projects.length > 0 ? (
           <div className="space-y-8 md:space-y-10">
             {projectsLoadError && (
-              <p
-                role="status"
-                className="border border-border bg-background px-4 py-3 text-sm text-muted-text"
-              >
-                Some project details couldn’t be refreshed. Showing the
-                projects already available.
-              </p>
+              <output className="block border border-border bg-background px-4 py-3 text-sm text-muted-text">
+                Some project details couldn’t be refreshed. Showing the projects
+                already available.
+              </output>
             )}
 
             {featuredProject && (
@@ -153,10 +154,13 @@ export function WorkSection({
           </div>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+        <div
+          data-animate
+          className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4"
+        >
           <p className="m-0 flex items-center gap-2 text-[10px] font-semibold tracking-[0.08em] text-muted-text">
-            <Sparkles aria-hidden="true" size={13} className="text-pine" />
-            A SELECTION OF BUILT WORK
+            <Sparkles aria-hidden="true" size={13} className="text-pine" />A
+            SELECTION OF BUILT WORK
           </p>
 
           <a

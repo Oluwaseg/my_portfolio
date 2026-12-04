@@ -113,7 +113,6 @@
   }
 }
 
-
 @keyframes hero-bar-breathe {
   0%,
   100% {
@@ -169,9 +168,120 @@
   animation: hero-caret-blink 1s steps(2, start) infinite;
 }
 
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(63, 98, 74, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(63, 98, 74, 0);
+  }
+}
+
+[data-reveal-ready="true"] [data-revealed="false"] [data-animate] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal-ready="true"] [data-revealed="false"] [data-animate="fade"] {
+  transform: none;
+}
+
+[data-reveal-ready="true"] [data-revealed="false"] [data-animate="line"] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-animate] {
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-nudge {
+  animation: scroll-nudge 1.8s ease-in-out infinite;
+}
+
+.float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-typewriter-caret {
+  .hero-typewriter-caret,
+  .scroll-nudge,
+  .float-soft,
+  .pulse-dot {
     animation: none;
+  }
+
+  [data-reveal-ready="true"] [data-revealed="false"] [data-animate] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 @layer utilities {

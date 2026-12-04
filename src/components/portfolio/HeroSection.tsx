@@ -11,9 +11,9 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
-import { SectionIndex } from "./SectionIndex";
+import { type BrandIcon, BrandMark } from "./BrandMark";
 import { HeroIntro } from "./HeroIntro";
-import { BrandMark, type BrandIcon } from "./BrandMark";
+import { SectionIndex } from "./SectionIndex";
 
 type SocialLink =
   | {
@@ -98,15 +98,25 @@ export function HeroSection() {
       className="relative grid h-full min-h-full snap-start snap-always grid-cols-1 items-center gap-8 px-6 pb-16 pt-[8vh] md:grid-cols-[1.05fr_0.95fr] md:gap-x-[4vw] md:px-[clamp(28px,8.4vw,138px)] md:pb-[clamp(56px,9vh,100px)] md:pt-[clamp(34px,6vh,76px)]"
     >
       <div className="relative z-10">
-        <p className="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.17em] text-foreground/65">
-          <span className="h-px w-6 bg-pine" />
-        FULL-STACK DEVELOPMENT
+        <p
+          data-animate
+          style={{ ["--reveal-delay" as string]: "40ms" }}
+          className="mb-5 flex items-center gap-3 text-[10px] font-semibold tracking-[0.17em] text-foreground/65"
+        >
+          <span
+            data-animate="line"
+            style={{ ["--reveal-delay" as string]: "120ms" }}
+            className="h-px w-6 bg-pine"
+          />
+          FULL-STACK DEVELOPMENT
           <span className="text-foreground/30">/</span>
-        FROM INTERFACE TO DATA
+          FROM INTERFACE TO DATA
         </p>
 
         <h1
           id="hero-title"
+          data-animate
+          style={{ ["--reveal-delay" as string]: "120ms" }}
           className="mb-6 font-heading text-[clamp(49px,6.5vw,92px)] leading-[0.98] tracking-[-0.045em]"
         >
           I build the whole
@@ -114,23 +124,28 @@ export function HeroSection() {
           product<span className="text-pine">.</span>
         </h1>
 
-      
-        <HeroIntro />
+        <div data-animate style={{ ["--reveal-delay" as string]: "220ms" }}>
+          <HeroIntro />
+        </div>
 
         <a
           href="#work"
+          data-animate
+          style={{ ["--reveal-delay" as string]: "320ms" }}
           className="group inline-flex items-center gap-4 border-b border-border pb-2 text-[12px] font-semibold transition-colors hover:border-pine hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
         >
           A little about what I do
           <ArrowDown
             aria-hidden="true"
             size={15}
-            className="text-pine transition-transform group-hover:translate-y-1"
+            className="text-pine transition-transform duration-300 group-hover:translate-y-1"
           />
         </a>
 
         <nav
           aria-label="Contact and professional profiles"
+          data-animate
+          style={{ ["--reveal-delay" as string]: "400ms" }}
           className="mt-9 flex flex-wrap gap-2"
         >
           {socialLinks.map((link) => (
@@ -142,7 +157,7 @@ export function HeroSection() {
               {...(link.external
                 ? { target: "_blank", rel: "noreferrer" }
                 : {})}
-              className="inline-flex h-10 items-center gap-2 border border-border/80 px-3 text-[11px] font-medium text-foreground/75 transition-colors hover:border-pine/50 hover:bg-pine/5 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+              className="inline-flex h-10 items-center gap-2 border border-border/80 px-3 text-[11px] font-medium text-foreground/75 transition-all duration-300 hover:-translate-y-0.5 hover:border-pine/50 hover:bg-pine/5 hover:text-pine hover:shadow-[0_8px_20px_rgba(32,39,32,0.06)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
             >
               <SocialIcon link={link} />
               {link.label}
@@ -154,6 +169,8 @@ export function HeroSection() {
       <div
         role="img"
         aria-label="An illustrative diagram showing the layers of a web product: interface, application, and data"
+        data-animate
+        style={{ ["--reveal-delay" as string]: "180ms" }}
         className="relative mx-auto w-full max-w-[31rem] bg-frame p-4 sm:p-6"
       >
         <div className="mb-4 flex items-center justify-between border-b border-foreground/10 pb-3">
@@ -197,20 +214,20 @@ export function HeroSection() {
                   <span className="text-pine">Built to hold up.</span>
                 </p>
               </div>
-          <div className="flex h-12 items-end gap-1.5 border-b border-foreground/10 pb-2">
-  {[28, 45, 35, 62, 48, 78, 57, 92, 70, 100, 76, 88].map(
-    (height, index) => (
-      <span
-        key={index}
-        className="hero-chart-bar flex-1 bg-pine/70"
-        style={{
-          height: `${height}%`,
-          animationDelay: `${index * 90}ms`,
-        }}
-      />
-    ),
-  )}
-</div>
+              <div className="flex h-12 items-end gap-1.5 border-b border-foreground/10 pb-2">
+                {[28, 45, 35, 62, 48, 78, 57, 92, 70, 100, 76, 88].map(
+                  (height, index) => (
+                    <span
+                      key={index}
+                      className="hero-chart-bar flex-1 bg-pine/70"
+                      style={{
+                        height: `${height}%`,
+                        animationDelay: `${index * 90}ms`,
+                      }}
+                    />
+                  ),
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -220,7 +237,9 @@ export function HeroSection() {
           {layers.map(({ label, detail, icon: Icon }, index) => (
             <div
               key={label}
-              className="border border-foreground/10 bg-background/70 p-3"
+              data-animate
+              style={{ ["--reveal-delay" as string]: `${260 + index * 90}ms` }}
+              className="border border-foreground/10 bg-background/70 p-3 transition-colors duration-300 hover:border-pine/30 hover:bg-background"
             >
               <div className="mb-3 flex items-center justify-between">
                 <Icon aria-hidden="true" size={14} className="text-pine" />
@@ -246,7 +265,11 @@ export function HeroSection() {
 
       <p className="absolute bottom-[clamp(31px,5.2vh,58px)] right-[clamp(28px,8.4vw,138px)] hidden items-center gap-2 text-[10px] font-semibold tracking-[0.08em] text-foreground/65 md:flex">
         SCROLL TO EXPLORE
-        <ArrowDown aria-hidden="true" size={12} className="text-pine" />
+        <ArrowDown
+          aria-hidden="true"
+          size={12}
+          className="scroll-nudge text-pine"
+        />
       </p>
     </section>
   );
