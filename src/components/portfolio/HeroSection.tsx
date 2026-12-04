@@ -1,3 +1,5 @@
+"use client";
+
 import {
   faGithub,
   faLinkedin,
@@ -11,6 +13,7 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
+import { type PointerEvent, useRef } from "react";
 import { type BrandIcon, BrandMark } from "./BrandMark";
 import { HeroIntro } from "./HeroIntro";
 import { SectionIndex } from "./SectionIndex";
@@ -89,14 +92,58 @@ const layers = [
 ];
 
 export function HeroSection() {
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rect = scene.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const rotateY = (x - 0.5) * 10;
+    const rotateX = (0.5 - y) * 10;
+
+    scene.style.setProperty("--tilt-x", `${rotateY.toFixed(2)}deg`);
+    scene.style.setProperty("--tilt-y", `${rotateX.toFixed(2)}deg`);
+    scene.style.setProperty("--spot-x", `${(x * 100).toFixed(2)}%`);
+    scene.style.setProperty("--spot-y", `${(y * 100).toFixed(2)}%`);
+  };
+
+  const handlePointerLeave = () => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    scene.style.setProperty("--tilt-x", "0deg");
+    scene.style.setProperty("--tilt-y", "0deg");
+    scene.style.setProperty("--spot-x", "50%");
+    scene.style.setProperty("--spot-y", "35%");
+  };
+
   return (
     <section
       id="home"
       data-section="home"
       data-revealed="true"
       aria-labelledby="hero-title"
-      className="relative grid h-full min-h-full snap-start snap-always grid-cols-1 items-center gap-8 px-6 pb-16 pt-[8vh] md:grid-cols-[1.05fr_0.95fr] md:gap-x-[4vw] md:px-[clamp(28px,8.4vw,138px)] md:pb-[clamp(56px,9vh,100px)] md:pt-[clamp(34px,6vh,76px)]"
+      className="relative grid h-full min-h-full snap-start snap-always grid-cols-1 items-center gap-8 overflow-hidden px-6 pb-16 pt-[8vh] md:grid-cols-[1.05fr_0.95fr] md:gap-x-[4vw] md:px-[clamp(28px,8.4vw,138px)] md:pb-[clamp(56px,9vh,100px)] md:pt-[clamp(34px,6vh,76px)]"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 top-16 size-72 rounded-full border border-pine/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[8%] top-[12%] hidden h-40 w-40 rotate-12 border border-pine/10 bg-citron/10 md:block"
+        style={{
+          transform: "perspective(800px) rotateX(55deg) rotateZ(18deg)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[12%] left-[42%] hidden h-24 w-24 rounded-full bg-pine/[0.04] blur-2xl md:block"
+      />
+
       <div className="relative z-10">
         <p
           data-animate
@@ -167,98 +214,165 @@ export function HeroSection() {
       </div>
 
       <div
-        role="img"
-        aria-label="An illustrative diagram showing the layers of a web product: interface, application, and data"
         data-animate
         style={{ ["--reveal-delay" as string]: "180ms" }}
-        className="relative mx-auto w-full max-w-[31rem] bg-frame p-4 sm:p-6"
+        className="relative mx-auto w-full max-w-[33rem]"
       >
-        <div className="mb-4 flex items-center justify-between border-b border-foreground/10 pb-3">
-          <span className="text-[9px] font-semibold tracking-[0.15em] text-foreground/55">
-            A PRODUCT, END TO END
-          </span>
-          <span className="font-mono text-[9px] text-pine">01 — 03</span>
-        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-6 -top-6 hidden h-28 w-28 border border-pine/15 md:block"
+          style={{ transform: "translateZ(-40px) rotate(8deg)" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-5 -left-5 hidden h-20 w-20 rounded-full border border-citron/70 bg-citron/20 md:block"
+        />
 
-        {/* Illustrative product window */}
-        <div className="hero-product-window border border-foreground/15 bg-background shadow-[0_16px_40px_rgba(32,39,32,0.08)]">
-          <div className="flex h-9 items-center gap-1.5 border-b border-foreground/10 px-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-foreground/20" />
-            <span className="h-1.5 w-1.5 rounded-full bg-foreground/20" />
-            <span className="h-1.5 w-1.5 rounded-full bg-foreground/20" />
-            <span className="ml-3 h-4 w-2/5 border border-foreground/10 bg-frame/70" />
-            <span className="ml-auto text-[8px] tracking-wide text-foreground/45">
-              PRODUCT VIEW
-            </span>
-          </div>
-
-          <div className="grid min-h-[170px] grid-cols-[0.8fr_1.2fr] gap-4 p-4 sm:min-h-[190px] sm:p-5">
-            <div className="space-y-3 border-r border-foreground/10 pr-4">
-              <div className="h-2 w-4/5 bg-foreground/15" />
-              <div className="h-2 w-3/5 bg-foreground/10" />
-              <div className="mt-7 space-y-2">
-                <div className="h-7 border border-foreground/10 bg-frame/60" />
-                <div className="h-7 border border-foreground/10" />
-                <div className="h-7 border border-foreground/10" />
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-between">
-              <div>
-                <p className="mb-2 text-[9px] tracking-[0.1em] text-foreground/50">
-                  THE WORK, UNDER THE SURFACE
-                </p>
-                <p className="max-w-[190px] font-heading text-[clamp(19px,2.2vw,28px)] leading-tight">
-                  Clear to use.
-                  <br />
-                  <span className="text-pine">Built to hold up.</span>
-                </p>
-              </div>
-              <div className="flex h-12 items-end gap-1.5 border-b border-foreground/10 pb-2">
-                {[28, 45, 35, 62, 48, 78, 57, 92, 70, 100, 76, 88].map(
-                  (height, index) => (
-                    <span
-                      key={index}
-                      className="hero-chart-bar flex-1 bg-pine/70"
-                      style={{
-                        height: `${height}%`,
-                        animationDelay: `${index * 90}ms`,
-                      }}
-                    />
-                  ),
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* The three layers connect visually to the product window above. */}
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {layers.map(({ label, detail, icon: Icon }, index) => (
+        <div
+          ref={sceneRef}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          className="hero-3d-scene relative"
+          style={{
+            ["--tilt-x" as string]: "0deg",
+            ["--tilt-y" as string]: "0deg",
+            ["--spot-x" as string]: "50%",
+            ["--spot-y" as string]: "35%",
+          }}
+        >
+          <div
+            role="img"
+            aria-label="An illustrative diagram showing the layers of a web product: interface, application, and data"
+            className="hero-3d-card relative bg-frame p-4 sm:p-6"
+          >
             <div
-              key={label}
-              data-animate
-              style={{ ["--reveal-delay" as string]: `${260 + index * 90}ms` }}
-              className="border border-foreground/10 bg-background/70 p-3 transition-colors duration-300 hover:border-pine/30 hover:bg-background"
-            >
-              <div className="mb-3 flex items-center justify-between">
-                <Icon aria-hidden="true" size={14} className="text-pine" />
-                <span className="font-mono text-[8px] text-foreground/40">
-                  0{index + 1}
+              aria-hidden="true"
+              className="hero-3d-spotlight pointer-events-none absolute inset-0"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-6 top-6 h-px bg-gradient-to-r from-transparent via-pine/25 to-transparent"
+            />
+
+            <div className="relative">
+              <div className="mb-4 flex items-center justify-between border-b border-foreground/10 pb-3">
+                <span className="flex items-center gap-2 text-[9px] font-semibold tracking-[0.15em] text-foreground/55">
+                  <span className="pulse-dot size-1.5 rounded-full bg-pine" />A
+                  PRODUCT, END TO END
                 </span>
+                <span className="font-mono text-[9px] text-pine">01 — 03</span>
               </div>
-              <p className="mb-1 text-[8px] font-bold tracking-[0.1em]">
-                {label}
+
+              {/* Illustrative product window */}
+              <div className="hero-product-window hero-3d-window border border-foreground/15 bg-background shadow-[0_20px_50px_rgba(32,39,32,0.12)]">
+                <div className="flex h-9 items-center gap-1.5 border-b border-foreground/10 px-3">
+                  <span className="h-1.5 w-1.5 rounded-full bg-foreground/20" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-foreground/20" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-foreground/20" />
+                  <span className="ml-3 h-4 w-2/5 border border-foreground/10 bg-frame/70" />
+                  <span className="ml-auto text-[8px] tracking-wide text-foreground/45">
+                    PRODUCT VIEW
+                  </span>
+                </div>
+
+                <div className="grid min-h-[170px] grid-cols-[0.8fr_1.2fr] gap-4 p-4 sm:min-h-[190px] sm:p-5">
+                  <div className="space-y-3 border-r border-foreground/10 pr-4">
+                    <div className="h-2 w-4/5 bg-foreground/15" />
+                    <div className="h-2 w-3/5 bg-foreground/10" />
+                    <div className="mt-7 space-y-2">
+                      <div className="h-7 border border-foreground/10 bg-frame/60" />
+                      <div className="h-7 border border-pine/20 bg-citron/20" />
+                      <div className="h-7 border border-foreground/10" />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col justify-between">
+                    <div>
+                      <p className="mb-2 text-[9px] tracking-[0.1em] text-foreground/50">
+                        THE WORK, UNDER THE SURFACE
+                      </p>
+                      <p className="max-w-[190px] font-heading text-[clamp(19px,2.2vw,28px)] leading-tight">
+                        Clear to use.
+                        <br />
+                        <span className="text-pine">Built to hold up.</span>
+                      </p>
+                    </div>
+                    <div className="flex h-12 items-end gap-1.5 border-b border-foreground/10 pb-2">
+                      {[
+                        { id: "a", height: 28 },
+                        { id: "b", height: 45 },
+                        { id: "c", height: 35 },
+                        { id: "d", height: 62 },
+                        { id: "e", height: 48 },
+                        { id: "f", height: 78 },
+                        { id: "g", height: 57 },
+                        { id: "h", height: 92 },
+                        { id: "i", height: 70 },
+                        { id: "j", height: 100 },
+                        { id: "k", height: 76 },
+                        { id: "l", height: 88 },
+                      ].map((bar, index) => (
+                        <span
+                          key={bar.id}
+                          className="hero-chart-bar flex-1 bg-pine/70"
+                          style={{
+                            height: `${bar.height}%`,
+                            animationDelay: `${index * 90}ms`,
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {layers.map(({ label, detail, icon: Icon }, index) => (
+                  <div
+                    key={label}
+                    data-animate
+                    style={{
+                      ["--reveal-delay" as string]: `${260 + index * 90}ms`,
+                    }}
+                    className="hero-layer-card border border-foreground/10 bg-background/75 p-3 backdrop-blur-[1px] transition-all duration-300 hover:border-pine/30 hover:bg-background"
+                  >
+                    <div className="mb-3 flex items-center justify-between">
+                      <Icon
+                        aria-hidden="true"
+                        size={14}
+                        className="text-pine"
+                      />
+                      <span className="font-mono text-[8px] text-foreground/40">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <p className="mb-1 text-[8px] font-bold tracking-[0.1em]">
+                      {label}
+                    </p>
+                    <p className="text-[8px] text-foreground/55">{detail}</p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-4 flex items-center justify-between text-[8px] font-semibold tracking-[0.1em] text-foreground/50">
+                <span>THOUGHTFUL BY DESIGN</span>
+                <span className="text-pine/80">BUILT LAYER BY LAYER</span>
               </p>
-              <p className="text-[8px] text-foreground/55">{detail}</p>
             </div>
-          ))}
+          </div>
         </div>
 
-        <p className="mt-4 flex items-center justify-between text-[8px] font-semibold tracking-[0.1em] text-foreground/50">
-          <span>THOUGHTFUL BY DESIGN</span>
-          <span>BUILT LAYER BY LAYER</span>
-        </p>
+        <div
+          aria-hidden="true"
+          className="float-soft pointer-events-none absolute -right-2 top-10 hidden border border-border bg-background/90 px-3 py-2 shadow-[0_10px_24px_rgba(32,39,32,0.08)] md:block"
+        >
+          <p className="font-mono text-[8px] tracking-[0.12em] text-foreground/45">
+            STACK
+          </p>
+          <p className="mt-1 text-[10px] font-semibold text-pine">
+            UI + API + DATA
+          </p>
+        </div>
       </div>
 
       <SectionIndex number="01" />

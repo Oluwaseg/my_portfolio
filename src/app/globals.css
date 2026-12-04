@@ -229,6 +229,60 @@
   }
 }
 
+.hero-3d-scene {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.hero-3d-card {
+  position: relative;
+  border: 1px solid rgba(32, 39, 32, 0.1);
+  transform: rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg))
+    translateZ(0);
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms ease-out,
+    box-shadow 300ms ease-out;
+  box-shadow:
+    0 24px 60px rgba(32, 39, 32, 0.1),
+    0 2px 0 rgba(255, 255, 255, 0.65) inset;
+}
+
+.hero-3d-scene:hover .hero-3d-card {
+  box-shadow:
+    0 34px 80px rgba(32, 39, 32, 0.14),
+    0 2px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.hero-3d-window {
+  transform: translateZ(34px);
+  transform-style: preserve-3d;
+}
+
+.hero-layer-card {
+  transform: translateZ(56px);
+}
+
+.hero-3d-spotlight {
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 35%),
+    rgba(212, 230, 162, 0.45),
+    rgba(212, 230, 162, 0.08) 28%,
+    transparent 62%
+  );
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+
+.hero-3d-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid rgba(63, 98, 74, 0.08);
+  transform: translateZ(72px);
+}
+
 [data-reveal-ready="true"] [data-revealed="false"] [data-animate] {
   opacity: 0;
   transform: translateY(18px);
